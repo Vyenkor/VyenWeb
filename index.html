@@ -14,6 +14,7 @@
 <script defer src="reader.js"></script>
 </head>
 <body>
+<svg class="ink-source" aria-hidden="true"><defs><path id="vyen-ink" pathLength="1" d="M26 32Q31 75 48 106Q82 42 125 9M104 62C78 125 128 92 145 57C119 157 54 164 80 135C101 112 182 89 192 65C202 40 157 56 158 84C159 117 212 87 231 55L219 94C239 59 275 31 261 70C243 116 300 74 316 56"/></defs></svg>
 <section id="welcome" aria-label="Vyen">
   <div class="sketches" aria-hidden="true">
     <div class="laptop"></div>
@@ -40,7 +41,7 @@
     <div class="face"><img src="avatar.png" alt=""></div>
     <svg class="signature" viewBox="0 0 340 155" role="img" aria-label="Vyen">
       <path class="marker" pathLength="1" d="M29 98Q132 79 308 80L50 106"/>
-      <path class="pen" pathLength="1" d="M26 32Q31 75 48 106Q82 42 125 9M104 62C78 125 128 92 145 57C119 157 54 164 80 135C101 112 182 89 192 65C202 40 157 56 158 84C159 117 212 87 231 55L219 94C239 59 275 31 261 70C243 116 300 74 316 56"/>
+      <use class="pen" href="#vyen-ink"/>
     </svg>
     <button id="enter" type="button">进入主页
       <svg viewBox="0 0 30 20" aria-hidden="true"><path d="M2 11Q11 9 27 10M18 2l10 8-10 8"/></svg>
@@ -55,7 +56,7 @@
   </div>
     <button class="compact-brand" aria-label="展开个人资料" aria-controls="profile" inert>
       <img src="avatar.png" alt="">
-      <svg viewBox="0 0 340 155" aria-hidden="true"><path stroke-width="11" pathLength="1" d="M26 32Q31 75 48 106Q82 42 125 9M104 62C78 125 128 92 145 57C119 157 54 164 80 135C101 112 182 89 192 65C202 40 157 56 158 84C159 117 212 87 231 55L219 94C239 59 275 31 261 70C243 116 300 74 316 56"/></svg>
+      <svg class="wordmark" viewBox="0 0 340 155" role="img" aria-label="Vyen"><use href="#vyen-ink"/></svg>
     </button>
     <div class="profile-clip" id="profile">
       <div class="profile-body">
@@ -67,7 +68,7 @@
         </svg>
         <div class="identity">
           <img src="avatar.png" alt="Vyen 的手绘头像">
-          <strong>Vyen</strong>
+          <svg class="wordmark" viewBox="0 0 340 155" role="img" aria-label="Vyen"><use href="#vyen-ink"/></svg>
         </div>
         <div class="intro">
           <h1>你好，我是 <span>Vyen</span> <svg class="rays" viewBox="0 0 42 42" aria-hidden="true"><path d="M6 19Q9 11 9 5M17 24l14-13M22 34l16-3"/></svg></h1>
@@ -93,7 +94,7 @@
   <header class="mast">
     <div class="mast-inner">
       <a class="back" href="#projects"><span aria-hidden="true">←</span> <span id="return-label"></span></a>
-      <div class="byline"><img src="avatar.png" alt=""> Vyen</div>
+      <div class="byline"><img src="avatar.png" alt=""><svg class="wordmark" viewBox="0 0 340 155" role="img" aria-label="Vyen"><use href="#vyen-ink"/></svg></div>
       <div class="reader-tools"><a class="source" target="_blank" rel="noopener">GitHub ↗</a></div>
     </div>
     <div class="progress"></div>

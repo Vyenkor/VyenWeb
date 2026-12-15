@@ -88,7 +88,7 @@ const repositorySketches={
       <rect class="paper" x="37" y="18" width="131" height="80" rx="9"/>
       <path d="M38 36h129m-119-9h1m8 0h1m8 0h1"/>
       <path stroke="#ffdc55" stroke-width="9" d="m66 76 76-7"/>
-      <g transform="translate(54 41) scale(.29)"><path class="autograph" stroke-width="12" pathLength="1" d="M26 32Q31 75 48 106Q82 42 125 9M104 62C78 125 128 92 145 57C119 157 54 164 80 135C101 112 182 89 192 65C202 40 157 56 158 84C159 117 212 87 231 55L219 94C239 59 275 31 261 70C243 116 300 74 316 56"/></g>
+      <g transform="translate(54 41) scale(.29)"><use class="autograph" href="#vyen-ink" stroke-width="12"/></g>
       <path class="yellow" d="m145 78 28 13-12 3 7 13-8 4-6-14-8 9Z"/>
     </g>
     <path d="m24 28-10-4m16-5-8-10m156 26 10-7m-7 18 12-2"/>`

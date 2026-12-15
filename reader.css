@@ -18,7 +18,7 @@
 .mast-inner,.spread { width:min(1180px,88%); margin:auto }
 .mast-inner { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:74px }
 .byline,.reader-tools,.back,.folio,.jumps,.next-story { display:flex; align-items:center }
-.byline { font:bold italic 25px Georgia,serif; gap:4px }
+.byline { gap:4px }
 .byline img { width:52px }
 .dark .byline img { filter:invert(1) }
 .reader-tools { justify-self:end; gap:24px }
@@ -101,7 +101,7 @@ figcaption { margin-top:10px }
   .mast-inner,.spread { width:90% }
   .mast-inner { height:60px }
   .byline img { display:none }
-  .byline { font-size:21px }
+  .byline .wordmark { width:64px }
   .reader-tools { gap:12px }
   .reader-tools svg { width:19px }
   .back,.reader-tools { font-size:13px }

@@ -36,7 +36,7 @@
   animation:bob 4s ease-in-out infinite;
 }
 svg.signature { width:95%; height:auto; margin:-9% 0 8%; transform:rotate(-5deg) }
-.signature path { stroke-dasharray:1; animation:draw 1.25s .32s ease-in-out both }
+.signature :is(path,use) { stroke-dasharray:1; animation:draw 1.25s .32s ease-in-out both }
 .signature .marker { stroke:#ffda48; stroke-width:20; animation-duration:.55s; animation-delay:.18s }
 .dark .marker { stroke:#997402 }
 .signature .pen { stroke-width:10 }

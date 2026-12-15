@@ -46,7 +46,8 @@ svg:not([fill]) { fill:none; stroke:currentColor; stroke-width:1.9; stroke-linec
   transition:opacity .15s,transform .25s;
 }
 .compact-brand img { height:94% }
-.compact-brand svg { width:77px; height:auto; transform:rotate(-5deg) }
+.ink-source { position:absolute; width:0; height:0 }
+svg.wordmark { display:block; width:77px; height:auto; stroke-width:11; transform:rotate(-5deg) }
 .hero.compact { cursor:pointer; grid-template-rows:0fr; border-radius:0 0 16px 16px }
 .compact .profile-body {
   opacity:0;
@@ -62,7 +63,8 @@ svg:not([fill]) { fill:none; stroke:currentColor; stroke-width:1.9; stroke-linec
 .actions { position:absolute; right:30px; top:25px; display:flex; gap:20px; z-index:1; transition:top .35s,transform .35s }
 .actions svg { display:block }
 .actions :is(a,button):hover { transform:rotate(-12deg) }
-.identity { text-align:center; font:bold italic 32px/1 "Segoe Print","Comic Sans MS",cursive; letter-spacing:-2px; transform:rotate(-4deg) }
+.identity { text-align:center }
+.identity .wordmark { width:86px; margin:auto }
 .identity img { display:block; width:190px; margin:-2px -14px -11px; transition:transform .35s }
 .identity:hover img { transform:rotate(7deg) }
 .dark :is(.compact-brand img,.identity img,.drawing,.flight) { filter:invert(1) }
@@ -145,13 +147,15 @@ h2 { margin:0; font-size:21px; line-height:1.4 }
   font-weight:650;
   overflow-wrap:anywhere;
 }
-.card h2::after {
-  content:'↗';
-  display:inline-block;
-  margin-left:.6em;
-  font:normal .72em "Segoe UI",sans-serif;
-  color:var(--muted);
-  transition:transform .25s;
+@media(min-width:641px){
+  .card > div:first-child {
+    align-self:stretch;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    padding-bottom:clamp(14px,1.6vw,30px);
+  }
+  .card > div:first-child p { margin-block:auto; text-wrap:pretty }
 }
 .card p,article p { color:var(--muted); font-size:15px; margin:9px 0 0; line-height:1.8 }
 .card p {
@@ -191,7 +195,6 @@ svg.repo-art { width:94%; height:94%; min-height:0; stroke-width:3; color:var(--
 .preview > * { transition:transform .38s ease }
 .card:is(:hover,:focus-visible) .preview { border-color:#ceaf65 }
 .card:is(:hover,:focus-visible) .preview > * { transform:scale(1.045) }
-.card:is(:hover,:focus-visible) h2::after { transform:translate(3px,-3px) }
 body:has(main:not([hidden])) { overflow:hidden }
 main:not([hidden]) {
   height:100vh;
@@ -236,7 +239,7 @@ article a { color:var(--ink); text-decoration:underline }
   h1 { font-size:26px }
   .compact-brand { left:10px; gap:4px }
   .identity img { width:clamp(86px,12dvh,112px); margin:0 auto }
-  .identity strong { display:none }
+  .identity .wordmark { display:none }
   .actions { top:6px; right:6px; gap:0 }
   .actions :is(a,button) { display:grid; place-items:center; width:44px; height:44px }
   .actions svg { width:20px }
