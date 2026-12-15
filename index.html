@@ -1814,6 +1814,8 @@ function routeStory(){
   const index=items.findIndex(item=>item[2]===repo);
   request?.abort();
   if(index<0 || !Object.prototype.hasOwnProperty.call(stories,repo)){
+    // A browser can reopen the return link as a fresh document.
+    if(main.hidden && (location.hash==='#projects' || location.hash==='#works'))showHomepage();
     if(!activeStory)return;
     reader.hidden=true;
     main.inert=false;
@@ -1876,6 +1878,11 @@ reader.querySelectorAll('[data-to]').forEach(button=>{
   button.onclick=()=>document.getElementById(button.dataset.to).scrollIntoView({
     behavior:reducedMotion.matches?'instant':'smooth',block:'start'
   });
+});
+findInReader('.back').addEventListener('click',event=>{
+  if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+  event.preventDefault();
+  location.hash=event.currentTarget.hash;
 });
 reader.addEventListener('keydown',event=>{
   if(event.key==='Escape')findInReader('.back').click();
