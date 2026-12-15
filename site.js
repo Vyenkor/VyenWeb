@@ -27,17 +27,28 @@ function render(){
     else button.removeAttribute('aria-current');
   });
   content.replaceChildren();
-  sections[page].forEach(([title,description,target,body],index)=>{
+  // 项目、作品的第四项是可选预览图，博客从第三项开始存放正文段落。
+  sections[page].forEach(([title,description,target,detail],index)=>{
     const card=document.createElement('a');
     card.className='card';
-    card.innerHTML=illustration(page==='works'?index+3:index)+'<div><h2></h2><p></p></div>';
+    card.innerHTML='<div><h2></h2><p></p></div><div class="preview"></div>';
+    const preview=card.querySelector('.preview');
+    if(page!=='blog' && detail){
+      const image=new Image();
+      image.alt='';
+      image.loading='lazy';
+      image.src=detail;
+      preview.append(image);
+    }else{
+      preview.innerHTML=illustration((page==='works'?3:0)+index%3);
+    }
     card.querySelector('h2').textContent=title;
     card.querySelector('p').textContent=description;
-    if(body){
+    if(page==='blog'){
       card.href='#blog';
       card.onclick=event=>{
         event.preventDefault();
-        openArticle(title,[target,body]);
+        openArticle(title,[target,detail].filter(Boolean));
       };
     }else card.href=github+target;
     content.append(card);
