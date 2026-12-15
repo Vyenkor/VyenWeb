@@ -8,7 +8,10 @@
 <script defer src="art.js"></script>
 <link rel="stylesheet" href="welcome.css">
 <script defer src="welcome.js"></script>
+<link rel="stylesheet" href="reader.css">
+<script defer src="stories.js"></script>
 <script defer src="site.js"></script>
+<script defer src="reader.js"></script>
 </head>
 <body>
 <section id="welcome" aria-label="Vyen">
@@ -86,6 +89,45 @@
     </div>
   </div>
 </main>
+<section id="reader" hidden aria-label="项目详情">
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="back" href="#projects"><span aria-hidden="true">←</span> <span id="return-label"></span></a>
+      <div class="byline"><img src="avatar.png" alt=""> Vyen</div>
+      <div class="reader-tools"><a class="source" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </div>
+    <div class="progress"></div>
+  </header>
+  <div class="spread">
+    <article class="story">
+      <div class="folio"><strong></strong><span></span></div>
+      <h1 tabindex="-1"></h1>
+      <div class="dates"></div>
+      <p class="lead"></p>
+      <div class="jumps">
+        <button data-to="changes">最近提交 ↓</button><button data-to="technology">技术栈 ↓</button>
+      </div>
+      <figure><div class="cover"></div><figcaption></figcaption></figure>
+      <div class="copy"></div>
+      <a class="readme" target="_blank" rel="noopener">查看原始 README ↗</a>
+    </article>
+    <aside>
+      <section id="changes">
+        <h2>最近提交</h2>
+        <ol></ol>
+        <a class="history" target="_blank" rel="noopener">全部提交 ↗</a>
+      </section>
+      <section id="technology">
+        <h2>技术栈</h2>
+        <p class="stack"></p>
+        <div class="chart"></div>
+        <div class="bars"></div>
+        <small></small>
+      </section>
+    </aside>
+    <a class="next-story"><span>下一篇</span><strong></strong><span>→</span></a>
+  </div>
+</section>
 <dialog><form method="dialog"><button aria-label="关闭">×</button></form><article></article></dialog>
 </body>
 </html>

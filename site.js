@@ -42,8 +42,10 @@ function openArticle(title,paragraphs){
   dialog.showModal();
 }
 function render(){
-  const hash=location.hash.slice(1);
+  const hash=location.hash.slice(1).split('/')[0];
   const page=Object.hasOwn(sections,hash)?hash:'projects';
+  if(content.dataset.page===page)return;
+  content.dataset.page=page;
   document.querySelectorAll('nav button').forEach(button=>{
     if(button.dataset.page===page)button.setAttribute('aria-current','page');
     else button.removeAttribute('aria-current');
@@ -76,7 +78,7 @@ function render(){
         event.preventDefault();
         openArticle(title,[target,detail].filter(Boolean));
       };
-    }else card.href=github+target;
+    }else card.href='#'+page+'/'+target;
     content.append(card);
   });
   updateEdges();
