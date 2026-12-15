@@ -17,10 +17,24 @@ function addReturnFlight(scroller, host, focusTarget) {
   </svg>`;
   host.append(button);
   const meter=button.querySelector('.flight-meter');
+  let settleTimer;
+  function resetFlight(){
+    clearTimeout(settleTimer);
+    settleTimer=undefined;
+    button.classList.remove('launching');
+    update();
+  }
+  // A long smooth scroll can outlast the plane. Re-arm after it stops,
+  // including when the user interrupts the return gesture.
+  function settleFlight(){
+    clearTimeout(settleTimer);
+    if(scroller.scrollTop<=0)resetFlight();
+    else settleTimer=setTimeout(resetFlight,150);
+  }
   function update(){
     const range=scroller.scrollHeight-scroller.clientHeight;
     const offset=scroller.scrollTop;
-    const show=range>1 && offset>=Math.min(120,range*.65,scroller.clientHeight*.3);
+    const show=!button.classList.contains('launching') && range>1 && offset>=Math.min(120,range*.65,scroller.clientHeight*.3);
     button.classList.toggle('ready',show);
     button.inert=!show;
     meter.style.strokeDashoffset=range>0 ? 1-Math.min(1,Math.max(0,offset/range)) : 1;
@@ -28,15 +42,21 @@ function addReturnFlight(scroller, host, focusTarget) {
   button.addEventListener('click',()=>{
     if(button.inert)return;
     focusTarget.focus({preventScroll:true});
-    if(!reducedMotion.matches)button.classList.add('launching');
+    if(!reducedMotion.matches){
+      button.classList.add('launching');
+      update();
+    }
     scroller.scrollTo({top:0,behavior:reducedMotion.matches?'instant':'smooth'});
   });
   function finishFlight(event){
-    if(event.animationName==='return-launch')button.classList.remove('launching');
+    if(event.animationName==='return-launch')settleFlight();
   }
   button.addEventListener('animationend',finishFlight);
   button.addEventListener('animationcancel',finishFlight);
-  scroller.addEventListener('scroll',update,{passive:true});
+  scroller.addEventListener('scroll',()=>{
+    if(settleTimer!==undefined)settleFlight();
+    update();
+  },{passive:true});
   const resize=new ResizeObserver(update);
   resize.observe(scroller);
   resize.observe(scroller.querySelector('#content,.spread,article,.profile-body'));
