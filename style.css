@@ -284,34 +284,54 @@ article a { color:var(--ink); text-decoration:underline }
 .font-notice {
   position:fixed;
   z-index:12;
-  inset:auto 0 calc(24px + env(safe-area-inset-bottom));
+  inset:auto 0 calc(clamp(10px,2.8vh,30px) + env(safe-area-inset-bottom));
   margin:auto;
   width:max-content;
-  max-width:92vw;
-  padding:9px 17px;
-  border:1px solid var(--line);
-  border-radius:24px;
-  background:var(--card);
+  max-width:96vw;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:7px 12px 10px;
   color:var(--ink);
-  font-size:14px;
-  text-align:center;
+  font-size:clamp(13px,3.7vw,16px);
+  line-height:1.5;
   pointer-events:none;
-  box-shadow:0 3px 14px #19191810;
   animation:font-notice 3.2s ease both;
 }
 .font-notice::before {
   content:"";
-  display:inline-block;
-  width:8px;
-  height:8px;
-  margin-right:9px;
-  border-radius:48% 62% 50% 60%;
-  background:#e6b82e;
-  vertical-align:2px;
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:var(--paper);
+  border-radius:46% 18% 35% 22%;
+  box-shadow:0 0 12px 7px var(--paper);
 }
+.font-notice .notice-pencil { width:2em; height:2em; stroke-width:2.2 }
+.notice-pencil g { transform-origin:4px 35px; animation:pencil-tip .55s .24s ease-in-out both }
+.font-notice strong { position:relative; display:inline-block; font-weight:650 }
+.font-notice strong svg {
+  position:absolute;
+  width:106%; height:.7em; left:-3%; top:83%;
+  stroke:#e6b82e; stroke-width:3;
+  stroke-dasharray:1;
+  animation:notice-stroke .6s .28s ease-in-out both;
+}
+@keyframes pencil-tip {
+  35% { transform:rotate(-13deg) }
+  72% { transform:rotate(6deg) }
+}
+@keyframes notice-stroke { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
 @keyframes font-notice {
-  0%,100% { opacity:0; transform:translateY(8px) }
+  0% { opacity:0; transform:translateY(10px) rotate(-2deg) }
   10%,87% { opacity:1; transform:none }
+  100% { opacity:0; transform:translateY(-5px) }
+}
+@media(max-aspect-ratio:4/5){
+  #welcome .sketches :is(.laptop,.coffee) { transition:margin-bottom .35s ease }
+  body:has(.font-notice) #welcome .sketches :is(.laptop,.coffee) {
+    margin-bottom:min(9svh,calc(48px + env(safe-area-inset-bottom)));
+  }
 }
 @media print { .font-notice { display:none } }
 @media(prefers-reduced-motion:reduce){ * { animation:none!important; transition:none!important } }

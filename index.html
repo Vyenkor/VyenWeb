@@ -36,7 +36,7 @@
   }
 </style>
 <link rel="preload" as="image" href="avatar.png" fetchpriority="high">
-<link rel="preload" as="style" href="style.css?v=local-font">
+<link rel="preload" as="style" href="style.css?v=pencil1">
 <link rel="preload" as="style" href="welcome.css">
 <link rel="preload" as="style" href="reader.css?v=back1">
 <link rel="preload" as="style" href="return.css?v=landing2">
@@ -116,7 +116,17 @@
     notice.className='font-notice';
     notice.setAttribute('role','status');
     document.body.append(notice);
-    notice.textContent='当前正在使用设备默认字体';
+    notice.innerHTML=`<svg class="notice-pencil" aria-hidden="true" viewBox="0 0 40 40">
+      <g>
+        <path fill="#ffdb52" d="M7 25 25 5Q28 2 33 7Q36 10 33 13L15 31Z"/>
+        <path fill="var(--paper)" d="M7 25 4 35 15 31 13 27 10 28Z"/>
+        <path fill="currentColor" d="M4 35 6 30 9 33Z"/>
+        <path d="M22 9 30 16M10 27 25 12"/>
+      </g>
+      <path d="M16 35q6-4 9-2t10-3M6 15l-3-2m9-4-1-5"/>
+    </svg><span>当前正在使用<strong>设备默认字体<svg aria-hidden="true" viewBox="0 0 110 12" preserveAspectRatio="none">
+      <path pathLength="1" d="M3 8Q44 1 107 4Q72 5 41 10"/>
+    </svg></strong></span>`;
     setTimeout(()=>notice.remove(),3400);
   }
 
@@ -150,7 +160,7 @@
     },300);
   });
 </script>
-<link rel="stylesheet" href="style.css?v=local-font">
+<link rel="stylesheet" href="style.css?v=pencil1">
 <link rel="stylesheet" href="welcome.css">
 <link rel="stylesheet" href="reader.css?v=back1">
 <link rel="stylesheet" href="return.css?v=landing2">
