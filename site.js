@@ -112,12 +112,18 @@ function setTheme(dark){
   theme.setAttribute('aria-pressed',String(dark));
   theme.querySelector('path').setAttribute('d',dark?'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2':'M20.8 14a9 9 0 0 1-11-11A9.2 9.2 0 1 0 20.8 14Z');
 }
-let darkMode=localStorage.getItem('dark')==='true';
+let darkMode=systemTheme.matches;
+systemTheme.removeEventListener('change',syncTheme);
+function followSystem(){
+  darkMode=systemTheme.matches;
+  setTheme(darkMode);
+}
+systemTheme.addEventListener('change',followSystem);
 setTheme(darkMode);
 
 theme.onclick=()=>{
   darkMode=!darkMode;
-  localStorage.setItem('dark',String(darkMode));
+  systemTheme.removeEventListener('change',followSystem);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){
     setTheme(darkMode);
     return;

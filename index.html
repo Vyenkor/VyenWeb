@@ -4,18 +4,120 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vyen · 个人主页</title>
-<link rel="stylesheet" href="style.css?v=cover-2">
+<style>
+  body { margin:0 }
+  #boot {
+    position:fixed; inset:0; z-index:100; display:grid; place-items:center;
+    background:#f8f7f3; color:#191918;
+    transition:opacity .25s;
+  }
+  body.dark #boot { background:#191918; color:#fffefa }
+  .booting > :is(#welcome,main,#reader) { visibility:hidden; pointer-events:none }
+  .booting :is(#welcome,main,#reader) * { animation:none!important }
+  #boot svg { width:clamp(132px,17vmin,180px); height:auto; stroke-width:2.6 }
+  #boot .orbit { transform-origin:80px 80px; animation:orbit 1.75s linear infinite }
+  #boot .comet { stroke-dasharray:4 9; animation:sketch .6s linear infinite }
+  #boot .glint { transform-origin:80px 80px; animation:glint .92s ease-in-out infinite alternate }
+  #boot .dust { animation:shimmer .85s ease-in-out infinite alternate }
+  #boot button { color:inherit; border:1px solid currentColor; padding:10px 18px; border-radius:24px; background:none }
+  #boot button.slow { position:absolute; top:calc(50% + 100px); font-size:14px }
+  #boot.done { opacity:0; pointer-events:none }
+  #boot.done svg { transform:scale(1.32); transition:transform .28s ease-out }
+  @keyframes orbit { to { transform:rotate(360deg) } }
+  @keyframes sketch { to { stroke-dashoffset:-13 } }
+  @keyframes glint { from { transform:scale(.68) rotate(-12deg) } to { transform:scale(1.12) rotate(12deg) } }
+  @keyframes shimmer { to { opacity:.15; transform:translateY(-4px) } }
+  @media(prefers-reduced-motion:reduce){
+    #boot,#boot * { animation:none!important; transition:none!important }
+  }
+</style>
+<link rel="preload" as="image" href="avatar.png" fetchpriority="high">
+<link rel="preload" as="style" href="style.css?v=cover-2">
+<link rel="preload" as="style" href="welcome.css">
+<link rel="preload" as="style" href="reader.css?v=8e2e6eb">
+<link rel="preload" as="style" href="return.css">
 <script defer src="art.js"></script>
-<link rel="stylesheet" href="welcome.css">
 <script defer src="welcome.js"></script>
-<link rel="stylesheet" href="reader.css?v=8e2e6eb">
 <script defer src="stories.js"></script>
-<script defer src="site.js"></script>
+<script defer src="site.js?v=auto1"></script>
 <script defer src="reader.js?v=8e2e6eb"></script>
-<link rel="stylesheet" href="return.css">
 <script defer src="return.js"></script>
 </head>
-<body>
+<body class="booting">
+<script>
+  const systemTheme=matchMedia('(prefers-color-scheme: dark)');
+  function syncTheme(){ document.body.classList.toggle('dark',systemTheme.matches) }
+  syncTheme();
+  systemTheme.addEventListener('change',syncTheme);
+</script>
+<div id="boot" role="status" aria-label="正在加载个人主页">
+  <svg viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+    <g class="orbit">
+      <path class="comet" d="M126 53C148 87 124 136 80 133C18 130 8 43 64 29"/>
+      <path fill="#ffdc52" d="M64 10Q89 17 111 30L64 47 73 30Z"/>
+      <path fill="#fffefa" d="M64 10Q89 17 111 30L73 26Z"/>
+      <path fill="#191918" stroke="#191918" d="M73 26L100 29 74 32 68 38Z"/>
+      <path d="M49 19l7 2M42 29l15-1"/>
+    </g>
+    <path class="glint" fill="#ffdc52" d="M81 51Q84 76 106 79Q84 83 79 107Q76 85 54 80Q77 75 81 51Z"/>
+    <path class="dust" d="M48 57l6 5m-12 6 7 1m59 26 6 5m-14 1 1 7"/>
+  </svg>
+</div>
+<script>
+  const boot=document.getElementById('boot');
+  let failed=false;
+  const slowLoad=setTimeout(()=>{
+    const retry=document.createElement('button');
+    retry.className='slow';
+    retry.textContent='加载较慢，重新尝试';
+    retry.onclick=()=>location.reload();
+    boot.append(retry);
+  },15000);
+  function retryBoot(){
+    if(failed)return;
+    failed=true;
+    clearTimeout(slowLoad);
+    const retry=document.createElement('button');
+    retry.textContent='加载失败，点击重试';
+    retry.onclick=()=>location.reload();
+    boot.removeAttribute('aria-label');
+    boot.replaceChildren(retry);
+  }
+  document.addEventListener('error',event=>{
+    if(event.target.matches?.('script[src],link[rel="stylesheet"]'))retryBoot();
+  },true);
+
+  document.addEventListener('DOMContentLoaded',async()=>{
+    if(typeof enterHomepage!=='function' || typeof render!=='function' || typeof routeStory!=='function'){
+      retryBoot();
+      return;
+    }
+    const images=[...document.querySelectorAll('#welcome img,main img,#reader:not([hidden]) img')];
+    const ready=images.map(img=>{
+      img.loading='eager';
+      if(img.decode)return img.decode();
+      if(!img.complete)return new Promise(resolve=>{
+        img.addEventListener('load',resolve,{once:true});
+        img.addEventListener('error',resolve,{once:true});
+      });
+    });
+    await Promise.allSettled([...ready,document.fonts.ready]);
+    clearTimeout(slowLoad);
+    if(images.some(img=>img.getAttribute('src')==='avatar.png' && !img.naturalWidth)){
+      retryBoot();
+      return;
+    }
+    if(failed)return;
+    document.body.classList.remove('booting');
+    document.querySelector('#reader:not([hidden]) h1')?.focus({preventScroll:true});
+    boot.classList.add('done');
+    setTimeout(()=>boot.remove(),300);
+  });
+</script>
+<link rel="stylesheet" href="style.css?v=cover-2">
+<link rel="stylesheet" href="welcome.css">
+<link rel="stylesheet" href="reader.css?v=8e2e6eb">
+<link rel="stylesheet" href="return.css">
 <svg class="ink-source" aria-hidden="true"><defs><path id="vyen-ink" pathLength="1" d="M26 32Q31 75 48 106Q82 42 125 9M104 62C78 125 128 92 145 57C119 157 54 164 80 135C101 112 182 89 192 65C202 40 157 56 158 84C159 117 212 87 231 55L219 94C239 59 275 31 261 70C243 116 300 74 316 56"/></defs></svg>
 <section id="welcome" aria-label="Vyen">
   <div class="sketches" aria-hidden="true">
