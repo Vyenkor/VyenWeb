@@ -16,6 +16,17 @@ const sections={
 };
 const feed=document.querySelector('.feed');
 const content=document.querySelector('#content');
+const feedWindow=feed.parentElement;
+function updateEdges(){
+  const visible=content.childElementCount>0 && feed.clientHeight>0;
+  feedWindow.classList.toggle('more-above',visible && feed.scrollTop>1);
+  feedWindow.classList.toggle('more-below',visible && feed.scrollHeight-feed.clientHeight-feed.scrollTop>1);
+}
+const edgeObserver=new ResizeObserver(updateEdges);
+edgeObserver.observe(feed);
+edgeObserver.observe(content);
+feed.addEventListener('scroll',updateEdges,{passive:true});
+
 const dialog=document.querySelector('dialog');
 const article=dialog.querySelector('article');
 function openArticle(title,paragraphs){
@@ -68,6 +79,7 @@ function render(){
     }else card.href=github+target;
     content.append(card);
   });
+  updateEdges();
 }
 document.querySelectorAll('nav button').forEach(button=>{
   button.onclick=()=>location.hash=button.dataset.page;

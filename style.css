@@ -83,9 +83,33 @@ nav { margin:56px auto 22px; justify-content:center; gap:clamp(25px,7vw,96px) }
 nav button { font-size:21px; font-weight:600; padding:2px 5px; transition:transform .2s }
 nav button:hover { transform:rotate(-4deg) }
 nav button[aria-current]:after { bottom:4%; height:40% }
-.feed {
+.feed-window {
+  position:relative;
   min-height:0;
   margin-inline:calc(50% - 50vw);
+  --edge-size:clamp(18px,9%,52px);
+}
+.feed-window::before,.feed-window::after {
+  content:"";
+  position:absolute;
+  inset-inline:0;
+  height:var(--edge-size);
+  z-index:1;
+  pointer-events:none;
+  background:linear-gradient(var(--edge-direction),var(--paper),transparent);
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+  -webkit-mask-image:linear-gradient(var(--edge-direction),black,transparent);
+  mask-image:linear-gradient(var(--edge-direction),black,transparent);
+  opacity:0;
+  transition:opacity .16s ease;
+}
+.feed-window::before { top:0; --edge-direction:to bottom }
+.feed-window::after { bottom:0; --edge-direction:to top }
+.feed-window.more-above::before,.feed-window.more-below::after { opacity:1 }
+.feed {
+  height:100%;
+  scroll-padding-block:var(--edge-size);
   overflow-y:auto;
   overflow-anchor:none;
   overscroll-behavior-y:contain;
@@ -206,21 +230,30 @@ article a { color:var(--ink); text-decoration:underline }
 }
 @media(max-width:640px){
   .hero { --bar-height:56px; border-radius:0 0 26px 26px }
-  .profile-body { padding:20px 6px 28px; flex-direction:column; text-align:center; transform-origin:50% 0 }
+  .profile-body { padding:10px 12px 18px; flex-direction:column; text-align:center; transform-origin:50% 0 }
+  .feed-window { --edge-size:clamp(16px,9%,36px) }
+  .feed { padding-bottom:env(safe-area-inset-bottom) }
+  h1 { font-size:26px }
   .compact-brand { left:10px; gap:4px }
-  .identity img { width:145px; margin:0 auto }
+  .identity img { width:clamp(86px,12dvh,112px); margin:0 auto }
   .identity strong { display:none }
-  .actions { top:16px; right:16px; gap:14px }
+  .actions { top:6px; right:6px; gap:0 }
+  .actions :is(a,button) { display:grid; place-items:center; width:44px; height:44px }
   .actions svg { width:20px }
-  .intro p { font-size:14px; margin:10px 0 14px }
-  #resume { margin:auto }
-  .card { grid-template-columns:100%; gap:18px; padding:24px 3% }
+  .compact .actions { top:50% }
+  .intro p { font-size:clamp(12px,3.65vw,15px); line-height:1.75; margin:8px 0 12px }
+  #resume { margin:auto; min-height:44px }
+  .card { grid-template-columns:100%; gap:14px; padding:20px 2% }
   .preview { margin-top:0 }
   .card p { font-size:15px; margin-top:7px }
   .card + .card::before { inset-inline:3% }
-  nav { margin:36px auto 10px; gap:6vw }
-  nav button { font-size:17px; gap:6px; padding-inline:3px }
+  nav { margin:14px auto 5px; gap:6vw }
+  nav button { min-height:44px; font-size:17px; gap:6px; padding-inline:5px }
   nav svg { width:19px }
+  nav button[aria-current]:after { bottom:19%; height:27% }
+  .card h2 { font-size:21px }
+  .card p { line-height:1.7 }
+  dialog { padding:24px; max-height:85dvh }
 }
 ::view-transition-old(root),::view-transition-new(root) {
   animation:none;
