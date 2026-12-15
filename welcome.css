@@ -1,0 +1,115 @@
+#welcome {
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:100vh;
+  min-height:100svh;
+  overflow:hidden;
+  cursor:pointer;
+  isolation:isolate;
+  background:radial-gradient(ellipse closest-side,var(--paper) 24%,transparent);
+}
+.splash-center {
+  display:grid;
+  justify-items:center;
+  padding:28px 0;
+  width:min(78vw,44vh,390px);
+}
+.face {
+  position:relative;
+  width:83%;
+  animation:arrive .8s cubic-bezier(.25,1.6,.5,1) both;
+}
+.face:before {
+  content:"";
+  position:absolute;
+  inset:18% 13% 14%;
+  background:#ffdf61;
+  border-radius:55% 43% 60% 45%;
+  transform:rotate(-13deg);
+  animation:breathe 5s ease-in-out infinite alternate;
+}
+.face img {
+  display:block;
+  width:100%;
+  position:relative;
+  animation:bob 4s ease-in-out infinite;
+}
+svg.signature { width:95%; height:auto; margin:-9% 0 8%; transform:rotate(-5deg) }
+.signature path { stroke-dasharray:1; animation:draw 1.25s .32s ease-in-out both }
+.signature .marker { stroke:#ffda48; stroke-width:20; animation-duration:.55s; animation-delay:.18s }
+.dark .marker { stroke:#997402 }
+.signature .pen { stroke-width:10 }
+#enter {
+  padding:12px 28px;
+  border:2px solid var(--ink);
+  border-radius:32px;
+  color:var(--card);
+  background:var(--ink);
+  font-size:17px;
+  font-weight:650;
+  letter-spacing:2px;
+  gap:16px;
+  box-shadow:4px 5px #ffda48;
+  animation:arrive .55s .55s cubic-bezier(.23,1.55,.45,1) backwards;
+  transition:transform .2s,box-shadow .2s;
+}
+#enter svg { width:28px; animation:nudge 1.6s ease-in-out infinite }
+#enter:hover { transform:translateY(-4px); box-shadow:5px 9px #ffda48 }
+#enter:active { transform:translate(3px,4px); box-shadow:none }
+.sketches { position:absolute; inset:0; z-index:-1; pointer-events:none; transition:transform .45s ease-out }
+.sketches > * { position:absolute; animation:arrive .75s .15s backwards, drift 6s ease-in-out infinite alternate }
+.sketches svg { height:auto; stroke-width:3.4 }
+.sketches .plane { width:min(24vw,320px); right:10%; top:12%; animation-delay:.35s,-3s }
+.plane g { animation:bob 3s ease-in-out infinite; transform-origin:75% 22% }
+.sketches .trail { stroke-dasharray:6 10; stroke-width:2; animation:fly 1s linear infinite }
+.sketches .coffee { width:min(13vw,166px); right:15%; bottom:14%; rotate:11deg; animation-delay:.45s,-2s }
+.steam { animation:steam 2s infinite }
+.sketches .laptop { width:min(18vw,238px); left:10%; bottom:16%; rotate:-12deg; animation-delay:.5s,-4s }
+.laptop svg.drawing { padding:0; height:auto }
+.sketches .code { width:min(9vw,125px); left:18%; top:19%; rotate:-13deg; stroke-width:7 }
+.spark { width:var(--size); animation:twinkle 2.8s var(--offset) ease-in-out infinite alternate }
+.spark path { fill:#ffdb4a; stroke:#191918; stroke-width:2 }
+.dark .spark path { stroke:#ffdb4a }
+#welcome.leaving { pointer-events:none }
+.leaving .splash-center { animation:zoom .55s ease-in both }
+.leaving .sketches { animation:zoom .38s ease-in both }
+.wipe {
+  position:fixed;
+  inset:0;
+  z-index:10;
+  pointer-events:none;
+  background:#ffda48;
+}
+main:focus { outline:none }
+main.revealed .hero { animation:drop .65s cubic-bezier(.25,1.2,.48,1) both }
+main.revealed nav,main.revealed .card { animation:rise .6s .15s backwards }
+main.revealed .card:nth-child(2) { animation-delay:.22s }
+main.revealed .card:nth-child(3) { animation-delay:.29s }
+@keyframes draw { from {stroke-dashoffset:1} to {stroke-dashoffset:0} }
+@keyframes arrive { from {opacity:0;transform:translateY(25px) scale(.55) rotate(-14deg)} }
+@keyframes bob { 50% { transform:translateY(-6px) rotate(4deg) } }
+@keyframes breathe { to { transform:rotate(19deg) scale(1.06,.97) } }
+@keyframes twinkle { from {transform:scale(.45) rotate(-25deg)} to {transform:scale(1.15) rotate(35deg)} }
+@keyframes nudge { 50% {transform:translateX(5px)} }
+@keyframes drift { from {translate:0 -9px} to {translate:0 12px;transform:rotate(7deg)} }
+@keyframes fly { to {stroke-dashoffset:-32} }
+@keyframes steam { from {opacity:0;transform:translateY(6px)} 50% {opacity:1} to {opacity:0;transform:translateY(-9px)} }
+@keyframes zoom { to {opacity:0;transform:scale(1.45) rotate(-6deg)} }
+@keyframes drop { from {transform:translateY(-100%)} }
+@keyframes rise { from {opacity:0;transform:translateY(45px)} }
+@media(max-aspect-ratio:4/5){
+  .splash-center {width:min(69vw,37vh)}
+  .sketches .plane {top:5%;right:4%;width:33vw}
+  .sketches .code {top:10%;left:10%;width:15vw}
+  .sketches .laptop {bottom:5%;left:4%;width:27vw}
+  .sketches .coffee {bottom:5%;right:7%;width:22vw}
+  .spark {max-width:5vw}
+}
+@media(max-height:520px){
+  .splash-center {padding:10px 0;width:42vh}
+  #enter {font-size:14px; padding:7px 15px; white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){
+  #welcome *,main.revealed * {animation:none!important;transition:none!important}
+}
