@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vyen · 个人主页</title>
+<style>
+  body { margin:0 }
+  #boot {
+    position:fixed; inset:0; z-index:100; display:grid; place-items:center;
+    background:#f8f7f3; color:#191918;
+    transition:opacity .25s;
+  }
+  body.dark #boot { background:#191918; color:#fffefa }
+  .booting > :is(#welcome,main,#reader) { visibility:hidden; pointer-events:none }
+  .booting :is(#welcome,main,#reader) * { animation:none!important }
+  #boot svg { width:clamp(132px,17vmin,180px); height:auto; stroke-width:2.6 }
+  #boot .orbit { transform-origin:80px 80px; animation:orbit 1.75s linear infinite }
+  #boot .comet { stroke-dasharray:4 9; animation:sketch .6s linear infinite }
+  #boot .glint { transform-origin:80px 80px; animation:glint .92s ease-in-out infinite alternate }
+  #boot .dust { animation:shimmer .85s ease-in-out infinite alternate }
+  #boot button { color:inherit; border:1px solid currentColor; padding:10px 18px; border-radius:24px; background:none }
+  #boot .slow {
+    position:absolute; top:min(calc(50% + 100px),100% - 84px);
+    width:95%; text-align:center; font:14px/1.6 system-ui,sans-serif;
+  }
+  #boot .slow button { display:block; margin:10px auto 0; font:inherit; cursor:pointer }
+  #boot.done { opacity:0; pointer-events:none }
+  #boot.done svg { transform:scale(1.32); transition:transform .28s ease-out }
+  @keyframes orbit { to { transform:rotate(360deg) } }
+  @keyframes sketch { to { stroke-dashoffset:-13 } }
+  @keyframes glint { from { transform:scale(.68) rotate(-12deg) } to { transform:scale(1.12) rotate(12deg) } }
+  @keyframes shimmer { to { opacity:.15; transform:translateY(-4px) } }
+  @media(prefers-reduced-motion:reduce){
+    #boot,#boot * { animation:none!important; transition:none!important }
+  }
+</style>
+</head>
+<body class="booting">
+<script>
+  const systemTheme=matchMedia('(prefers-color-scheme: dark)');
+  function syncTheme(){ document.body.classList.toggle('dark',systemTheme.matches) }
+  syncTheme();
+  function watchTheme(callback,enable=true){
+    if(systemTheme.addEventListener)systemTheme[enable?'addEventListener':'removeEventListener']('change',callback);
+    else if(systemTheme.addListener)systemTheme[enable?'addListener':'removeListener'](callback);
+  }
+  watchTheme(syncTheme);
+</script>
+<div id="boot" role="status" aria-label="正在加载个人主页">
+  <svg viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+    <g class="orbit">
+      <path class="comet" d="M126 53C148 87 124 136 80 133C18 130 8 43 64 29"/>
+      <path fill="#ffdc52" d="M64 10Q89 17 111 30L64 47 73 30Z"/>
+      <path fill="#fffefa" d="M64 10Q89 17 111 30L73 26Z"/>
+      <path fill="#191918" stroke="#191918" d="M73 26L100 29 74 32 68 38Z"/>
+      <path d="M49 19l7 2M42 29l15-1"/>
+    </g>
+    <path class="glint" fill="#ffdc52" d="M81 51Q84 76 106 79Q84 83 79 107Q76 85 54 80Q77 75 81 51Z"/>
+    <path class="dust" d="M48 57l6 5m-12 6 7 1m59 26 6 5m-14 1 1 7"/>
+  </svg>
+</div>
+<script>
+  const boot=document.getElementById('boot');
+  let failed=false;
+  const slowNotice=document.createElement('div');
+  slowNotice.className='slow';
+  const noticeTimer=setTimeout(()=>{
+    slowNotice.textContent='当前网络访问 GitHub 服务器较慢';
+    boot.removeAttribute('aria-label');
+    boot.append(slowNotice);
+  },30000);
+  const retryTimer=setTimeout(()=>{
+    const retry=document.createElement('button');
+    retry.textContent='重新尝试';
+    retry.onclick=()=>location.reload();
+    slowNotice.append(retry);
+  },60000);
+  function clearLoadTimers(){
+    clearTimeout(noticeTimer);
+    clearTimeout(retryTimer);
+  }
+  function retryBoot(){
+    if(failed)return;
+    failed=true;
+    clearLoadTimers();
+    const retry=document.createElement('button');
+    retry.textContent='加载失败，点击重试';
+    retry.onclick=()=>location.reload();
+    boot.removeAttribute('aria-label');
+    boot.replaceChildren(retry);
+  }
+
+
+  async function notifyDefaultFont(){
+    if(!window.FontFace)return;
+    const localFaces=['PingFangSC-Regular','PingFang SC Regular','PingFang SC',
+                      'PingFangTC-Regular','PingFang TC Regular','PingFang TC'];
+    try{
+      const sources=localFaces.map(name=>'local("'+name+'")').join(',');
+      await new FontFace('PingFangProbe',sources).load();
+      return;
+    }catch{
+      // Only local names are probed. The CSS system stack is already in use.
+    }
+    const notice=document.createElement('div');
+    notice.className='font-notice';
+    notice.setAttribute('role','status');
+    document.body.append(notice);
+    notice.innerHTML=`<svg class="notice-pencil" aria-hidden="true" viewBox="0 0 40 40">
+      <g>
+        <path fill="#ffdb52" d="M7 25 25 5Q28 2 33 7Q36 10 33 13L15 31Z"/>
+        <path fill="var(--paper)" d="M7 25 4 35 15 31 13 27 10 28Z"/>
+        <path fill="currentColor" d="M4 35 6 30 9 33Z"/>
+        <path d="M22 9 30 16M10 27 25 12"/>
+      </g>
+      <path d="M16 35q6-4 9-2t10-3M6 15l-3-2m9-4-1-5"/>
+    </svg><span>当前正在使用<strong>设备默认字体<svg aria-hidden="true" viewBox="0 0 110 12" preserveAspectRatio="none">
+      <path pathLength="1" d="M3 8Q44 1 107 4Q72 5 41 10"/>
+    </svg></strong></span>`;
+    setTimeout(()=>notice.remove(),3400);
+  }
+
+  // Only the local UI must be ready. Images, fonts and live repository data
+  // must never keep the loading screen open.
+  document.addEventListener('DOMContentLoaded',()=>{
+    clearLoadTimers();
+    if(typeof enterHomepage!=='function' || !document.querySelector('#content[data-page]') ||
+       typeof routeStory!=='function'){
+      retryBoot();
+      return;
+    }
+    document.body.classList.remove('booting');
+    const heading=document.querySelector('#reader:not([hidden]) h1');
+    if(heading)heading.focus({preventScroll:true});
+    boot.classList.add('done');
+    setTimeout(()=>{
+      boot.remove();
+      notifyDefaultFont();
+    },300);
+  });
+</script>
+<!-- styles -->
+<svg class="ink-source" aria-hidden="true"><defs><path id="vyen-ink" pathLength="1" d="M26 32Q31 75 48 106Q82 42 125 9M104 62C78 125 128 92 145 57C119 157 54 164 80 135C101 112 182 89 192 65C202 40 157 56 158 84C159 117 212 87 231 55L219 94C239 59 275 31 261 70C243 116 300 74 316 56"/></defs></svg>
+<section id="welcome" aria-label="Vyen">
+  <div class="sketches" aria-hidden="true">
+    <div class="laptop"></div>
+    <svg class="coffee" viewBox="0 0 150 150">
+      <path fill="var(--card)" d="M20 113q57-16 112-2-2 19-56 19-47 0-56-17Z"/>
+      <path fill="var(--card)" d="M100 63c45-25 46 40-3 34l4-10c29 0 27-27 1-14Z"/>
+      <path fill="var(--card)" d="M30 53q2 70 40 64 36 1 38-64Z"/>
+      <ellipse cx="69" cy="53" rx="39" ry="10" fill="var(--card)"/>
+      <path fill="currentColor" d="M37 58q25-13 64 0-30 10-64 0Z"/>
+      <path fill="#ffdc52" d="M59 82q2-13 12-4 10-11 12 1 0 6-13 16Z"/>
+      <path class="steam" d="M57 36c-16-10 10-16-2-27m20 25c-12-9 10-12 2-23m12 24q-4-6 3-12"/>
+    </svg>
+    <svg class="plane" viewBox="0 0 245 190">
+      <path class="trail" d="M7 177C137 175 164 72 110 92S143 210 191 61"/>
+      <g><path fill="var(--card)" d="M118 44 231 6l-47 95-15-31-22 11-1-25Z"/>
+      <path fill="currentColor" d="m146 56 67-39-57 48-9 16Z"/>
+      <path d="m156 65 13 5m-38-49-10-12m26 6-3-12m-30 28-15-5"/></g>
+    </svg>
+    <svg class="code" viewBox="0 0 120 90">
+      <path d="M34 23 6 45l25 17m52-39 27 21-29 18M70 7 45 81"/>
+    </svg>
+  </div>
+  <div class="splash-center">
+    <div class="face"><img data-avatar alt=""></div>
+    <svg class="signature" viewBox="0 0 340 155" role="img" aria-label="Vyen">
+      <path class="marker" pathLength="1" d="M29 98Q132 79 308 80L50 106"/>
+      <use class="pen" href="#vyen-ink"/>
+    </svg>
+    <button id="enter" type="button">进入主页
+      <svg viewBox="0 0 30 20" aria-hidden="true"><path d="M2 11Q11 9 27 10M18 2l10 8-10 8"/></svg>
+    </button>
+  </div>
+</section>
+<main hidden tabindex="-1">
+  <section class="hero">
+    <div class="actions">
+    <a href="https://github.com/Vyenkor" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.98 1.68 2.58 1.2 3.21.92.1-.71.39-1.2.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.51 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.51.23 2.63.12 2.91.71.77 1.13 1.75 1.13 2.95 0 4.23-2.57 5.16-5.02 5.43.4.35.75 1.02.75 2.06v3c0 .3.2.64.76.53A11 11 0 0 0 12 1"/></svg></a>
+    <button id="theme" aria-label="切换深色模式"><svg viewBox="0 0 24 24"><path d="M20.8 14a9 9 0 0 1-11-11A9.2 9.2 0 1 0 20.8 14Z"/></svg></button>
+  </div>
+    <button class="compact-brand" aria-label="展开个人资料" aria-controls="profile" inert>
+      <img data-avatar alt="">
+      <svg class="wordmark" viewBox="0 0 340 155" role="img" aria-label="Vyen"><use href="#vyen-ink"/></svg>
+    </button>
+    <div class="profile-clip" id="profile">
+      <div class="profile-body">
+        <svg class="flight" viewBox="0 0 220 180" aria-hidden="true">
+          <path stroke-dasharray="5 7" d="M5 167c89 0 121-83 80-72s10 87 73-35"/>
+          <g><path fill="white" d="M112 41 205 9l-37 77-15-24-16 10-1-21Z"/>
+          <path fill="currentColor" d="m136 51 55-33-46 39-8 15Z"/>
+          <path d="m145 57 8 5m-30-42-8-8m23 2-2-9M110 31l-13-3"/></g>
+        </svg>
+        <div class="identity">
+          <img data-avatar alt="Vyen 的手绘头像">
+          <svg class="wordmark" viewBox="0 0 340 155" role="img" aria-label="Vyen"><use href="#vyen-ink"/></svg>
+        </div>
+        <div class="intro">
+          <h1>你好，我是 <span>Vyen</span> <svg class="rays" viewBox="0 0 42 42" aria-hidden="true"><path d="M6 19Q9 11 9 5M17 24l14-13M22 34l16-3"/></svg></h1>
+          <p>自动化工程师，业余开发者。<br>写 PLC 程序，也做些让工作更轻松的小工具。<br>用 WinForms 和 WPF 开发桌面应用界面。</p>
+          <button id="resume"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M13 3v5h5 M9 12h6 M9 16h5"/></svg>个人简历</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <nav aria-label="主页栏目">
+    <button data-page="projects"><svg viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z M2 10h20"/></svg>项目</button>
+    <button data-page="works"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>作品</button>
+    <button data-page="blog"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>博客</button>
+  </nav>
+  <div class="feed-window">
+    <div class="feed" tabindex="0" role="region" aria-label="栏目内容">
+      <section id="content" aria-live="polite"></section>
+      <footer hidden>© 2026 Vyen</footer>
+    </div>
+  </div>
+</main>
+<section id="reader" hidden aria-label="项目详情">
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="back" href="#projects"><span class="reader-arrow" aria-hidden="true">←</span> <span id="return-label"></span></a>
+      <div class="byline"><img data-avatar alt=""><svg class="wordmark" viewBox="0 0 340 155" role="img" aria-label="Vyen"><use href="#vyen-ink"/></svg></div>
+      <div class="reader-tools"><a class="source" target="_blank" rel="noopener">GitHub<span class="reader-arrow" aria-hidden="true"> ↗</span></a></div>
+    </div>
+    <div class="progress"></div>
+  </header>
+  <div class="spread">
+    <article class="story">
+      <div class="folio"><strong></strong><span></span></div>
+      <h1 tabindex="-1"></h1>
+      <div class="dates"></div>
+      <p class="lead"></p>
+      <div class="jumps">
+        <button data-to="changes">最近提交<span class="reader-arrow" aria-hidden="true"> ↓</span></button><button data-to="technology">技术栈<span class="reader-arrow" aria-hidden="true"> ↓</span></button>
+      </div>
+      <figure><div class="cover"></div><figcaption></figcaption></figure>
+      <div class="copy"></div>
+      <a class="readme" target="_blank" rel="noopener">查看原始 README<span class="reader-arrow" aria-hidden="true"> ↗</span></a>
+    </article>
+    <aside>
+      <section id="changes">
+        <h2>最近提交</h2>
+        <ol></ol>
+        <a class="history" target="_blank" rel="noopener">全部提交<span class="reader-arrow" aria-hidden="true"> ↗</span></a>
+      </section>
+      <section id="technology">
+        <h2>技术栈</h2>
+        <p class="stack"></p>
+        <div class="chart"></div>
+        <div class="bars"></div>
+      </section>
+    </aside>
+    <div class="story-end">
+      <a class="next-story"><span>下一篇</span><strong></strong><span class="reader-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<dialog><form method="dialog"><button aria-label="关闭">×</button></form><article></article></dialog>
+<script>
+  const portrait='__PORTRAIT__';
+  document.querySelectorAll('[data-avatar]').forEach(img=>{
+    img.onerror=()=>{
+      img.onerror=null;
+      img.src='avatar.png';
+    };
+    img.src=portrait;
+  });
+</script>
+<!-- scripts -->
+</body>
+</html>

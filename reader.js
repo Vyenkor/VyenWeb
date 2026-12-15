@@ -9,7 +9,7 @@ let request;
 
 function showChanges(repo,commits){
   const list=findInReader('#changes ol');
-  list.replaceChildren();
+  list.textContent='';
   for(const {sha,date,title} of commits){
     const item=document.createElement('li');
     item.innerHTML='<a target="_blank" rel="noopener"><time></time><code></code><p></p></a>';
@@ -31,7 +31,7 @@ function showChart(values,files=false){
   const bars=findInReader('.bars');
   const chart=findInReader('.chart');
   const unit=files?'文件':'语言';
-  bars.replaceChildren();
+  bars.textContent='';
   const segments=[];
   let offset=0;
   rows.forEach(([label,value],index)=>{
@@ -81,17 +81,20 @@ function showCover(repo,src){
   const image=new Image();
   image.alt=stories[repo].caption;
   image.onload=()=>{
-    if(activeStory===repo)cover.replaceChildren(image);
+    if(activeStory===repo){
+      cover.textContent='';
+      cover.append(image);
+    }
   };
   image.src=src;
 }
 
 function routeStory(){
   const [page,repo]=location.hash.slice(1).split('/');
-  const items=Object.hasOwn(sections,page)?sections[page]:[];
+  const items=Object.prototype.hasOwnProperty.call(sections,page)?sections[page]:[];
   const index=items.findIndex(item=>item[2]===repo);
   request?.abort();
-  if(index<0 || !Object.hasOwn(stories,repo)){
+  if(index<0 || !Object.prototype.hasOwnProperty.call(stories,repo)){
     if(!activeStory)return;
     reader.hidden=true;
     main.inert=false;
@@ -121,7 +124,7 @@ function routeStory(){
   findInReader('figcaption').textContent=story.caption;
   showCover(repo,src);
   const copy=findInReader('.copy');
-  copy.replaceChildren();
+  copy.textContent='';
   for(const [heading,paragraph] of story.body){
     const h=document.createElement('h2');
     const p=document.createElement('p');
@@ -148,7 +151,8 @@ function updateReadingProgress(){
   findInReader('.progress').style.transform='scaleX('+(range?reader.scrollTop/range:0)+')';
 }
 reader.addEventListener('scroll',updateReadingProgress,{passive:true});
-new ResizeObserver(updateReadingProgress).observe(findInReader('.spread'));
+if(window.ResizeObserver)new ResizeObserver(updateReadingProgress).observe(findInReader('.spread'));
+else window.addEventListener('resize',updateReadingProgress);
 reader.querySelectorAll('[data-to]').forEach(button=>{
   button.onclick=()=>document.getElementById(button.dataset.to).scrollIntoView({
     behavior:reducedMotion.matches?'instant':'smooth',block:'start'

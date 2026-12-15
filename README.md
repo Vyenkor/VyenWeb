@@ -25,4 +25,8 @@ The first version takes inspiration from personal homepage and UI references suc
 - n0tssss/NutssssIndex
 - Pageflows, Mobbin, Land-book, SaaSFrame, and related UI galleries
 
-The implementation is original and intentionally lightweight: one static `index.html` file and one local hero image asset.
+## Build
+
+Run `node build.mjs` after editing the page template, styles, scripts or web portrait. Commit the resulting `index.html` with the sources. The build uses only Node.js built-ins. GitHub Pages serves the generated HTML directly.
+
+The page includes the UI scripts, styles, a 640px transparent WebP portrait and article snapshots. Project screenshots and live GitHub data load independently. Keep `avatar.png` as the original and fallback.

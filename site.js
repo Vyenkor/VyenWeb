@@ -22,15 +22,20 @@ function updateEdges(){
   feedWindow.classList.toggle('more-above',visible && feed.scrollTop>1);
   feedWindow.classList.toggle('more-below',visible && feed.scrollHeight-feed.clientHeight-feed.scrollTop>1);
 }
-const edgeObserver=new ResizeObserver(updateEdges);
-edgeObserver.observe(feed);
-edgeObserver.observe(content);
+if(window.ResizeObserver){
+  const edgeObserver=new ResizeObserver(updateEdges);
+  edgeObserver.observe(feed);
+  edgeObserver.observe(content);
+}else{
+  window.addEventListener('resize',updateEdges);
+  window.addEventListener('load',updateEdges);
+}
 feed.addEventListener('scroll',updateEdges,{passive:true});
 
 const dialog=document.querySelector('dialog');
 const article=dialog.querySelector('article');
 function openArticle(title,paragraphs){
-  article.replaceChildren();
+  article.textContent='';
   const heading=document.createElement('h2');
   heading.textContent=title;
   article.append(heading);
@@ -43,7 +48,7 @@ function openArticle(title,paragraphs){
 }
 function render(){
   const hash=location.hash.slice(1).split('/')[0];
-  const page=Object.hasOwn(sections,hash)?hash:'projects';
+  const page=Object.prototype.hasOwnProperty.call(sections,hash)?hash:'projects';
   if(content.dataset.page===page)return;
   content.dataset.page=page;
   document.querySelectorAll('nav button').forEach(button=>{
@@ -51,7 +56,7 @@ function render(){
     else button.removeAttribute('aria-current');
   });
   feed.scrollTop=0;
-  content.replaceChildren();
+  content.textContent='';
   // 项目、作品的第四项是可选预览图，博客从第三项开始存放正文段落。
   sections[page].forEach(([title,description,target,detail],index)=>{
     const card=document.createElement('a');
@@ -62,10 +67,12 @@ function render(){
     if(page!=='blog' && detail){
       const image=new Image();
       image.alt='';
-      image.loading='lazy';
-      image.onerror=()=>{ preview.innerHTML=repositoryArt(target); };
+      preview.innerHTML=repositoryArt(target);
+      image.onload=()=>{
+        preview.textContent='';
+        preview.append(image);
+      };
       image.src=detail;
-      preview.append(image);
     }else{
       preview.innerHTML=page==='blog' ? illustration(index%3) : repositoryArt(target);
     }
@@ -118,17 +125,17 @@ function setTheme(dark){
   theme.querySelector('path').setAttribute('d',dark?'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2':'M20.8 14a9 9 0 0 1-11-11A9.2 9.2 0 1 0 20.8 14Z');
 }
 let darkMode=systemTheme.matches;
-systemTheme.removeEventListener('change',syncTheme);
+watchTheme(syncTheme,false);
 function followSystem(){
   darkMode=systemTheme.matches;
   setTheme(darkMode);
 }
-systemTheme.addEventListener('change',followSystem);
+watchTheme(followSystem);
 setTheme(darkMode);
 
 theme.onclick=()=>{
   darkMode=!darkMode;
-  systemTheme.removeEventListener('change',followSystem);
+  watchTheme(followSystem,false);
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){
     setTheme(darkMode);
     return;

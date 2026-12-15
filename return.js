@@ -57,9 +57,11 @@ function addReturnFlight(scroller, host, focusTarget) {
     if(settleTimer!==undefined)settleFlight();
     update();
   },{passive:true});
-  const resize=new ResizeObserver(update);
-  resize.observe(scroller);
-  resize.observe(scroller.querySelector('#content,.spread,article,.profile-body'));
+  if(window.ResizeObserver){
+    const resize=new ResizeObserver(update);
+    resize.observe(scroller);
+    resize.observe(scroller.querySelector('#content,.spread,article,.profile-body'));
+  }else window.addEventListener('resize',update);
   update();
 }
 
