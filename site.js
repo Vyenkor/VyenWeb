@@ -14,6 +14,7 @@ const sections={
   ],
   blog:[]
 };
+const feed=document.querySelector('.feed');
 const content=document.querySelector('#content');
 const dialog=document.querySelector('dialog');
 const article=dialog.querySelector('article');
@@ -36,6 +37,7 @@ function render(){
     if(button.dataset.page===page)button.setAttribute('aria-current','page');
     else button.removeAttribute('aria-current');
   });
+  feed.scrollTop=0;
   content.replaceChildren();
   // 项目、作品的第四项是可选预览图，博客从第三项开始存放正文段落。
   sections[page].forEach(([title,description,target,detail],index)=>{
@@ -141,26 +143,68 @@ function compactProfile(compact){
   brand.inert=!compact;
 }
 
-// Empty sections have no scroll range, so listen for the gesture itself.
-window.addEventListener('wheel',event=>{
-  if(event.ctrlKey || event.shiftKey || Math.abs(event.deltaY)<=Math.abs(event.deltaX))return;
-  compactProfile(event.deltaY>0);
-},{passive:true});
+// Only a new upward gesture starting at the top may expand the profile.
+function shouldToggle(direction,atTop){
+  return direction>0 ? !profile.inert : profile.inert && atTop;
+}
 
-let touchStart;
-window.addEventListener('touchstart',event=>{
-  touchStart=event.touches.length===1 ? event.touches[0] : null;
-},{passive:true});
-window.addEventListener('touchmove',event=>{
-  if(!touchStart || event.touches.length!==1)return;
+function scrollingProfile(event){
+  return !profile.inert && event.target.closest('.profile-clip') &&
+    getComputedStyle(profile).overflowY==='auto' && profile.scrollHeight>profile.clientHeight;
+}
+
+const main=document.querySelector('main');
+let lastWheel=0;
+let lastDirection=0;
+let consumeGesture=false;
+main.addEventListener('wheel',event=>{
+  if(dialog.open || event.ctrlKey || event.shiftKey || Math.abs(event.deltaY)<=Math.abs(event.deltaX))return;
+  if(scrollingProfile(event))return;
+  const direction=Math.sign(event.deltaY);
+  // Group small trackpad deltas to keep momentum from opening the header.
+  const newGesture=direction!==lastDirection || event.timeStamp-lastWheel>110 || event.deltaMode!==0;
+  if(newGesture){
+    consumeGesture=shouldToggle(direction,feed.scrollTop<=0);
+    if(consumeGesture)compactProfile(direction>0);
+  }
+  lastDirection=direction;
+  lastWheel=event.timeStamp;
+  if(consumeGesture){
+    event.preventDefault();
+  }else if(!feed.contains(event.target)){
+    event.preventDefault();
+    const unit=event.deltaMode===1 ? 18 : event.deltaMode===2 ? feed.clientHeight : 1;
+    feed.scrollTop+=event.deltaY*unit;
+  }
+},{passive:false});
+
+let swipe;
+main.addEventListener('touchstart',event=>{
+  swipe=null;
+  if(dialog.open || event.touches.length!==1)return;
+  if(scrollingProfile(event))return;
   const finger=event.touches[0];
-  const distance=touchStart.clientY-finger.clientY;
-  if(Math.abs(distance)<24 || Math.abs(distance)<Math.abs(finger.clientX-touchStart.clientX))return;
-  compactProfile(distance>0);
-  touchStart=finger;
+  swipe={x:finger.clientX,y:finger.clientY,atTop:feed.scrollTop<=0};
 },{passive:true});
+main.addEventListener('touchmove',event=>{
+  if(!swipe || event.touches.length!==1)return;
+  const finger=event.touches[0];
+  const dy=swipe.y-finger.clientY;
+  if(swipe.handled===undefined){
+    if(Math.abs(dy)<=Math.abs(finger.clientX-swipe.x))return;
+    const toggle=shouldToggle(dy,swipe.atTop);
+    if(Math.abs(dy)<18){
+      if(toggle && event.cancelable)event.preventDefault();
+      return;
+    }
+    swipe.handled=toggle;
+    if(toggle)compactProfile(dy>0);
+  }
+  if(swipe.handled && event.cancelable)event.preventDefault();
+},{passive:false});
 
-brand.onclick=()=>{
+hero.addEventListener('click',event=>{
+  if(!profile.inert || event.target.closest('.actions'))return;
   compactProfile(false);
-  document.querySelector('#resume').focus({preventScroll:true});
-};
+  if(event.detail===0)document.querySelector('#resume').focus({preventScroll:true});
+});
