@@ -16,7 +16,7 @@ svg:not([fill]) { fill:none; stroke:currentColor; stroke-width:1.9; stroke-linec
   top:0;
   z-index:2;
   margin:0 auto;
-  width:clamp(980px,90%,1440px);
+  width:clamp(940px,85.5%,1368px);
   max-width:100%;
   display:grid;
   grid-template-rows:1fr;
