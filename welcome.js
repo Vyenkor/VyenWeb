@@ -24,6 +24,8 @@ welcome.addEventListener('pointermove',event=>{
 function showHomepage(){
   const main=document.querySelector('main');
   welcome.remove();
+  // Only this first batch gets the opening animation. Tab changes create new cards.
+  main.querySelectorAll('.card').forEach(card=>card.classList.add('opening'));
   main.hidden=false;
   document.querySelector('footer').hidden=false;
   main.classList.add('revealed');
