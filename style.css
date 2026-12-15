@@ -2,7 +2,7 @@
 :root { --paper:#f8f7f3; --card:white; --ink:#191918; --muted:#575651; --line:#e4e2db; --accent:#ffe178; --dots:#deddd7 }
 body.dark { --paper:#191918; --card:#272725; --ink:#fffefa; --muted:#d1cfc8; --line:#41413e; --accent:#94721a; --dots:#373734; color-scheme:dark }
 body { margin:0; color:var(--ink); background:radial-gradient(var(--dots) .8px,transparent 1px) center top/20px 20px var(--paper); font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif }
-main,footer { width:min(1440px,92%); margin:auto }
+main,footer { width:min(1680px,85.5%); margin:auto }
 .actions,button,nav,.profile-body { display:flex;align-items:center }
 a,button { color:inherit; text-decoration:none; cursor:pointer }
 button { background:none; font:inherit; border:0; padding:0; gap:9px; justify-content:center }
@@ -16,7 +16,7 @@ svg:not([fill]) { fill:none; stroke:currentColor; stroke-width:1.9; stroke-linec
   top:0;
   z-index:2;
   margin:0 auto;
-  width:min(100%,1200px);
+  width:100%;
   display:grid;
   grid-template-rows:1fr;
   min-height:var(--bar-height);
@@ -82,13 +82,13 @@ nav { margin:56px auto 22px; justify-content:center; gap:clamp(25px,7vw,96px) }
 nav button { font-size:21px; font-weight:600; padding:2px 5px; transition:transform .2s }
 nav button:hover { transform:rotate(-4deg) }
 nav button[aria-current]:after { bottom:4%; height:40% }
-#content { width:96%; margin:auto }
+#content { margin:auto }
 .card {
   display:grid;
   grid-template-columns:minmax(0,1fr) clamp(240px,23%,320px);
-  align-items:center;
+  align-items:start;
   gap:7%;
-  padding:34px 2%;
+  padding:34px 0;
   position:relative;
   scroll-margin-top:86px;
   animation:entry-in .45s ease-out backwards;
@@ -123,7 +123,7 @@ h2 { margin:0; font-size:21px; line-height:1.4 }
 .card p,article p { color:var(--muted); font-size:15px; margin:9px 0 0; line-height:1.8 }
 .card p {
   font-size:clamp(16px,1.18vw,18px);
-  margin:14px 0 0 clamp(20px,3vw,52px);
+  margin:14px 0 0 clamp(24px,5vw,88px);
   max-width:44em;
   overflow-wrap:anywhere;
 }
@@ -131,6 +131,7 @@ h2 { margin:0; font-size:21px; line-height:1.4 }
   display:grid;
   place-items:center;
   overflow:hidden;
+  margin-top:12px;
   aspect-ratio:2 / 1;
   border:1px solid var(--line);
   background:var(--card);
@@ -156,11 +157,10 @@ article a { color:var(--ink); text-decoration:underline }
 
 
 @media(max-width:1000px){
-  .hero { width:100% }
+  main,footer { width:92% }
   .profile-body { padding:40px 5%; gap:5% }
   .identity img { width:158px }
-  .flight { width:17% }
-  #content { width:100% }
+  .flight { width:17%; right:2% }
   .card { gap:4%; padding:28px 1% }
   h2 { font-size:17px }
 }
@@ -181,6 +181,7 @@ article a { color:var(--ink); text-decoration:underline }
   .intro p { font-size:14px; margin:10px 0 14px }
   #resume { margin:auto }
   .card { grid-template-columns:100%; gap:18px; padding:24px 3% }
+  .preview { margin-top:0 }
   .card p { font-size:15px; margin-top:7px }
   .card + .card::before { inset-inline:3% }
   nav { margin:36px auto 10px; gap:6vw }
