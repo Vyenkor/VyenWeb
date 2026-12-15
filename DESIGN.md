@@ -34,11 +34,10 @@ Vyen 是一位写 PLC 程序、做桌面应用的自动化工程师。网站用�
 
 ## 3. 字体与文字层级
 
-正文使用系统字体栈。设备安装了苹方时优先调用，页面无需等待字体下载。
+正文优先使用本机苹方。未检测到苹方时使用设备默认字体，加载画面结束后在底部显示「当前正在使用设备默认字体」。提示在 3.2 秒内淡入淡出，每次打开页面只提示一次。字体检测只查询本机，页面不会下载字体或自动刷新。
 
 ```css
-font-family: "PingFang SC", "PingFang TC", "Microsoft YaHei UI",
-             "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+font-family: "PingFang SC", "PingFang TC", system-ui, sans-serif;
 ```
 
 | 文本 | 桌面 | 手机 | 排版 |

@@ -36,7 +36,7 @@
   }
 </style>
 <link rel="preload" as="image" href="avatar.png" fetchpriority="high">
-<link rel="preload" as="style" href="style.css?v=cover-2">
+<link rel="preload" as="style" href="style.css?v=local-font">
 <link rel="preload" as="style" href="welcome.css">
 <link rel="preload" as="style" href="reader.css?v=back1">
 <link rel="preload" as="style" href="return.css?v=landing2">
@@ -101,6 +101,25 @@
     if(event.target.matches?.('script[src],link[rel="stylesheet"]'))retryBoot();
   },true);
 
+  async function notifyDefaultFont(){
+    if(!window.FontFace)return;
+    const localFaces=['PingFangSC-Regular','PingFang SC Regular','PingFang SC',
+                      'PingFangTC-Regular','PingFang TC Regular','PingFang TC'];
+    try{
+      const sources=localFaces.map(name=>'local("'+name+'")').join(',');
+      await new FontFace('PingFangProbe',sources).load();
+      return;
+    }catch{
+      // Only local names are probed. The CSS system stack is already in use.
+    }
+    const notice=document.createElement('div');
+    notice.className='font-notice';
+    notice.setAttribute('role','status');
+    document.body.append(notice);
+    notice.textContent='当前正在使用设备默认字体';
+    setTimeout(()=>notice.remove(),3400);
+  }
+
   document.addEventListener('DOMContentLoaded',async()=>{
     if(typeof enterHomepage!=='function' || typeof render!=='function' || typeof routeStory!=='function'){
       retryBoot();
@@ -125,10 +144,13 @@
     document.body.classList.remove('booting');
     document.querySelector('#reader:not([hidden]) h1')?.focus({preventScroll:true});
     boot.classList.add('done');
-    setTimeout(()=>boot.remove(),300);
+    setTimeout(()=>{
+      boot.remove();
+      notifyDefaultFont();
+    },300);
   });
 </script>
-<link rel="stylesheet" href="style.css?v=cover-2">
+<link rel="stylesheet" href="style.css?v=local-font">
 <link rel="stylesheet" href="welcome.css">
 <link rel="stylesheet" href="reader.css?v=back1">
 <link rel="stylesheet" href="return.css?v=landing2">
