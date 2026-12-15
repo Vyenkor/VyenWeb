@@ -1,7 +1,17 @@
 const github='https://github.com/Vyenkor/';
 const sections={
-  projects:[],
-  works:[],
+  projects:[
+    ['WorkPack','在 Windows 上管理项目交付资料。把文件模板、待办和历史版本放在一起，随时查看哪些文件待复核、哪些还在等签字。','WorkPack','previews/workpack.png'],
+    ['TIA Portal Siemens Library','为博途 V21 整理的 PLC 控制块库，涵盖流程控制、运动控制和单电控气缸。提供可导入的全局库、XML 程序块和 UDT 源文件。','TIA-Portal-SiemensLibrary'],
+    ['TIA Portal V21 MCP','基于 tiaportal-mcp 适配博途 V21。通过 MCP 浏览工程结构、查看 PLC 变量表、导入导出程序块并编译 PLC 软件。','TIA-Portal-V21MCP'],
+    ['TIA Export Fb2Xml','用 PowerShell 和 WinForms 做的程序块导入导出工具。通过 TIA Openness 将 FB、FC 和 OB 导出为 XML，也可以批量导入到指定程序组。','TIA-Export-Fb2Xml']
+  ],
+  works:[
+    ['Emotionball 桌面宠物','基于 emotion-ball 开发的 Windows 桌面宠物。它会跟随 Codex 的工作状态和当前使用的应用切换表情，还能用气泡提示任务进度。','Emotionball-Deskpet','previews/deskpet.png'],
+    ['Codex Sidebar Chat','在 Obsidian 侧边栏里与 Codex 对话。可以把当前笔记作为上下文，也能接着本地已有的会话继续聊。','obsidian-codex-chat','previews/codex.jpg'],
+    ['Wiki2Markdown','输入维基百科词条名或链接，就能将正文和配图保存到本地。生成的 Markdown 可直接在 Obsidian 中阅读，参考文献保留原始链接。','Wiki2Markdown','previews/wiki.png'],
+    ['Vyen Web','这个个人网站用原生 HTML、CSS 和 JavaScript 搭建。手写签名、滚动收起的资料栏和昼夜切换动画都在浏览器里完成。','Vyen-Web']
+  ],
   blog:[]
 };
 const content=document.querySelector('#content');
@@ -31,17 +41,20 @@ function render(){
   sections[page].forEach(([title,description,target,detail],index)=>{
     const card=document.createElement('a');
     card.className='card';
-    card.innerHTML='<div><h2></h2><p></p></div><div class="preview"></div>';
-    const preview=card.querySelector('.preview');
+    card.innerHTML='<div><h2></h2><p></p></div>';
+    const preview=document.createElement('div');
+    preview.className='preview';
     if(page!=='blog' && detail){
       const image=new Image();
       image.alt='';
       image.loading='lazy';
+      image.onerror=()=>{ preview.innerHTML=repositoryArt(target); };
       image.src=detail;
       preview.append(image);
     }else{
-      preview.innerHTML=illustration((page==='works'?3:0)+index%3);
+      preview.innerHTML=page==='blog' ? illustration(index%3) : repositoryArt(target);
     }
+    card.append(preview);
     card.querySelector('h2').textContent=title;
     card.querySelector('p').textContent=description;
     if(page==='blog'){
