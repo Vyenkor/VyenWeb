@@ -105,3 +105,38 @@ theme.onclick=()=>{
     ],{duration:550,easing:'cubic-bezier(.2,.8,.25,1.2)'});
   },()=>{}); // A subsequent click can skip the pending transition.
 };
+
+const hero=document.querySelector('.hero');
+const profile=document.querySelector('#profile');
+const brand=hero.querySelector('.compact-brand');
+
+function compactProfile(compact){
+  if(hero.classList.contains('compact')===compact || dialog.open || !hero.getClientRects().length)return;
+  hero.classList.toggle('compact',compact);
+  profile.inert=compact;
+  brand.inert=!compact;
+}
+
+// Empty sections have no scroll range, so listen for the gesture itself.
+window.addEventListener('wheel',event=>{
+  if(event.ctrlKey || event.shiftKey || Math.abs(event.deltaY)<=Math.abs(event.deltaX))return;
+  compactProfile(event.deltaY>0);
+},{passive:true});
+
+let touchStart;
+window.addEventListener('touchstart',event=>{
+  touchStart=event.touches.length===1 ? event.touches[0] : null;
+},{passive:true});
+window.addEventListener('touchmove',event=>{
+  if(!touchStart || event.touches.length!==1)return;
+  const finger=event.touches[0];
+  const distance=touchStart.clientY-finger.clientY;
+  if(Math.abs(distance)<24 || Math.abs(distance)<Math.abs(finger.clientX-touchStart.clientX))return;
+  compactProfile(distance>0);
+  touchStart=finger;
+},{passive:true});
+
+brand.onclick=()=>{
+  compactProfile(false);
+  document.querySelector('#resume').focus({preventScroll:true});
+};

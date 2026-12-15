@@ -50,20 +50,28 @@
     <a href="https://github.com/Vyenkor" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.98 1.68 2.58 1.2 3.21.92.1-.71.39-1.2.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.51 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.51.23 2.63.12 2.91.71.77 1.13 1.75 1.13 2.95 0 4.23-2.57 5.16-5.02 5.43.4.35.75 1.02.75 2.06v3c0 .3.2.64.76.53A11 11 0 0 0 12 1"/></svg></a>
     <button id="theme" aria-label="切换深色模式"><svg viewBox="0 0 24 24"><path d="M20.8 14a9 9 0 0 1-11-11A9.2 9.2 0 1 0 20.8 14Z"/></svg></button>
   </div>
-    <svg class="flight" viewBox="0 0 220 180" aria-hidden="true">
-      <path stroke-dasharray="5 7" d="M5 167c89 0 121-83 80-72s10 87 73-35"/>
-      <g><path fill="white" d="M112 41 205 9l-37 77-15-24-16 10-1-21Z"/>
-      <path fill="currentColor" d="m136 51 55-33-46 39-8 15Z"/>
-      <path d="m145 57 8 5m-30-42-8-8m23 2-2-9M110 31l-13-3"/></g>
-    </svg>
-    <div class="identity">
-      <img src="avatar.png" alt="Vyen 的手绘头像">
-      <strong>Vyen</strong>
-    </div>
-    <div class="intro">
-      <h1>你好，我是 <span>Vyen</span> <svg class="rays" viewBox="0 0 42 42" aria-hidden="true"><path d="M6 19Q9 11 9 5M17 24l14-13M22 34l16-3"/></svg></h1>
-      <p>自动化工程师，业余开发者。<br>写 PLC 程序，也做些让工作更轻松的小工具。<br>用 WinForms 和 WPF 开发桌面应用界面。</p>
-      <button id="resume"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M13 3v5h5 M9 12h6 M9 16h5"/></svg>个人简历</button>
+    <button class="compact-brand" aria-label="展开个人资料" aria-controls="profile" inert>
+      <img src="avatar.png" alt="">
+      <svg viewBox="0 0 340 155" aria-hidden="true"><path stroke-width="11" pathLength="1" d="M26 32Q31 75 48 106Q82 42 125 9M104 62C78 125 128 92 145 57C119 157 54 164 80 135C101 112 182 89 192 65C202 40 157 56 158 84C159 117 212 87 231 55L219 94C239 59 275 31 261 70C243 116 300 74 316 56"/></svg>
+    </button>
+    <div class="profile-clip" id="profile">
+      <div class="profile-body">
+        <svg class="flight" viewBox="0 0 220 180" aria-hidden="true">
+          <path stroke-dasharray="5 7" d="M5 167c89 0 121-83 80-72s10 87 73-35"/>
+          <g><path fill="white" d="M112 41 205 9l-37 77-15-24-16 10-1-21Z"/>
+          <path fill="currentColor" d="m136 51 55-33-46 39-8 15Z"/>
+          <path d="m145 57 8 5m-30-42-8-8m23 2-2-9M110 31l-13-3"/></g>
+        </svg>
+        <div class="identity">
+          <img src="avatar.png" alt="Vyen 的手绘头像">
+          <strong>Vyen</strong>
+        </div>
+        <div class="intro">
+          <h1>你好，我是 <span>Vyen</span> <svg class="rays" viewBox="0 0 42 42" aria-hidden="true"><path d="M6 19Q9 11 9 5M17 24l14-13M22 34l16-3"/></svg></h1>
+          <p>自动化工程师，业余开发者。<br>写 PLC 程序，也做些让工作更轻松的小工具。<br>用 WinForms 和 WPF 开发桌面应用界面。</p>
+          <button id="resume"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M13 3v5h5 M9 12h6 M9 16h5"/></svg>个人简历</button>
+        </div>
+      </div>
     </div>
   </section>
   <nav aria-label="主页栏目">
