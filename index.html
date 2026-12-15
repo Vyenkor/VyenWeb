@@ -20,7 +20,11 @@
   #boot .glint { transform-origin:80px 80px; animation:glint .92s ease-in-out infinite alternate }
   #boot .dust { animation:shimmer .85s ease-in-out infinite alternate }
   #boot button { color:inherit; border:1px solid currentColor; padding:10px 18px; border-radius:24px; background:none }
-  #boot button.slow { position:absolute; top:calc(50% + 100px); font-size:14px }
+  #boot .slow {
+    position:absolute; top:min(calc(50% + 100px),100% - 84px);
+    width:95%; text-align:center; font:14px/1.6 system-ui,sans-serif;
+  }
+  #boot .slow button { display:block; margin:10px auto 0; font:inherit; cursor:pointer }
   #boot.done { opacity:0; pointer-events:none }
   #boot.done svg { transform:scale(1.32); transition:transform .28s ease-out }
   @keyframes orbit { to { transform:rotate(360deg) } }
@@ -66,17 +70,27 @@
 <script>
   const boot=document.getElementById('boot');
   let failed=false;
-  const slowLoad=setTimeout(()=>{
+  const slowNotice=document.createElement('div');
+  slowNotice.className='slow';
+  const noticeTimer=setTimeout(()=>{
+    slowNotice.textContent='当前网络访问 GitHub 服务器较慢';
+    boot.removeAttribute('aria-label');
+    boot.append(slowNotice);
+  },30000);
+  const retryTimer=setTimeout(()=>{
     const retry=document.createElement('button');
-    retry.className='slow';
-    retry.textContent='加载较慢，重新尝试';
+    retry.textContent='重新尝试';
     retry.onclick=()=>location.reload();
-    boot.append(retry);
-  },15000);
+    slowNotice.append(retry);
+  },60000);
+  function clearLoadTimers(){
+    clearTimeout(noticeTimer);
+    clearTimeout(retryTimer);
+  }
   function retryBoot(){
     if(failed)return;
     failed=true;
-    clearTimeout(slowLoad);
+    clearLoadTimers();
     const retry=document.createElement('button');
     retry.textContent='加载失败，点击重试';
     retry.onclick=()=>location.reload();
@@ -102,7 +116,7 @@
       });
     });
     await Promise.allSettled([...ready,document.fonts.ready]);
-    clearTimeout(slowLoad);
+    clearLoadTimers();
     if(images.some(img=>img.getAttribute('src')==='avatar.png' && !img.naturalWidth)){
       retryBoot();
       return;
