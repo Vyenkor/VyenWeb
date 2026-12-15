@@ -42,7 +42,7 @@ const stories = {
       }
     ]
   },
-  "Vyen-Web": {
+  "VyenWeb": {
     "headline": "从一张手绘头像开始\n做一个个人网站",
     "lead": "我想把现场工程、桌面软件和技术记录放在一个地方，让访客从作品列表选一件感兴趣的事，读完再决定要不要看代码。",
     "stack": "HTML · CSS · JavaScript · GitHub Pages",

@@ -2,7 +2,7 @@
 
 **原创设计：vyen**
 
-[个人网站](https://vyenkor.github.io/Vyen-Web/) · [项目详情示例](https://vyenkor.github.io/Vyen-Web/#projects/WorkPack) · [源码基准](https://github.com/Vyenkor/Vyen-Web/tree/43745ffa2f15a914ee5629ce29dd91c868f4fb77)
+[个人网站](https://vyenkor.github.io/VyenWeb/) · [项目详情示例](https://vyenkor.github.io/VyenWeb/#projects/WorkPack) · [源码基准](https://github.com/Vyenkor/VyenWeb/tree/43745ffa2f15a914ee5629ce29dd91c868f4fb77)
 
 Vyen 是一位写 PLC 程序、做桌面应用的自动化工程师。网站用手绘头像和签名介绍作者，用真实截图展示工具，用文章讲清每个项目解决的问题。访客从开场进入主页，浏览项目和作品，点开详情，再决定是否去 GitHub 阅读源码。
 

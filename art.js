@@ -82,7 +82,7 @@ const repositorySketches={
       <path class="yellow" d="M78 48h24V36l24 20-24 19V63H78Z"/>
       <path d="M112 83H82l9-8m-9 8 9 7"/>
     </g>`,
-  'Vyen-Web':`
+  'VyenWeb':`
     <g transform="rotate(-3 105 62)">
       <rect class="solid" x="43" y="23" width="131" height="80" rx="9"/>
       <rect class="paper" x="37" y="18" width="131" height="80" rx="9"/>

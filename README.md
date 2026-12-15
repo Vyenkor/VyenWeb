@@ -4,8 +4,8 @@ Personal homepage for Vyen, an automation practitioner focused on Siemens PLC sy
 
 ## Site
 
-- GitHub Pages: https://vyenkor.github.io/Vyen-Web/
-- Repository: https://github.com/Vyenkor/Vyen-Web
+- GitHub Pages: https://vyenkor.github.io/VyenWeb/
+- Repository: https://github.com/Vyenkor/VyenWeb
 
 ## Direction
 

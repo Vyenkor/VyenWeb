@@ -10,7 +10,7 @@ const sections={
     ['Emotionball 桌面宠物','基于 emotion-ball 开发的 Windows 桌面宠物。它会跟随 Codex 的工作状态和当前使用的应用切换表情，还能用气泡提示任务进度。','Emotionball-Deskpet','previews/deskpet.png'],
     ['Codex Sidebar Chat','在 Obsidian 侧边栏里与 Codex 对话。可以把当前笔记作为上下文，也能接着本地已有的会话继续聊。','obsidian-codex-chat','previews/codex.jpg'],
     ['Wiki2Markdown','输入维基百科词条名或链接，就能将正文和配图保存到本地。生成的 Markdown 可直接在 Obsidian 中阅读，参考文献保留原始链接。','Wiki2Markdown','previews/wiki.png'],
-    ['Vyen Web','这个个人网站用原生 HTML、CSS 和 JavaScript 搭建。手写签名、滚动收起的资料栏和昼夜切换动画都在浏览器里完成。','Vyen-Web']
+    ['Vyen Web','这个个人网站用原生 HTML、CSS 和 JavaScript 搭建。手写签名、滚动收起的资料栏和昼夜切换动画都在浏览器里完成。','VyenWeb']
   ],
   blog:[]
 };
@@ -86,6 +86,11 @@ function render(){
 document.querySelectorAll('nav button').forEach(button=>{
   button.onclick=()=>location.hash=button.dataset.page;
 });
+function normalizeWorkLink(){
+  if(location.hash==='#works/Vyen-Web')history.replaceState(history.state,'','#works/VyenWeb');
+}
+normalizeWorkLink();
+window.addEventListener('hashchange',normalizeWorkLink);
 window.addEventListener('hashchange',render);
 render();
 document.querySelector('#resume').onclick=()=>{
