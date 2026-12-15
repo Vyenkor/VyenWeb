@@ -49,7 +49,7 @@
   text-wrap:balance;
   outline:none;
 }
-.dates,figcaption,#reader small { font-size:13px; color:var(--muted) }
+.dates,figcaption { font-size:13px; color:var(--muted) }
 .story p { color:var(--ink); font-size:18px; line-height:2; text-align:justify; overflow-wrap:anywhere }
 .story .lead { margin:28px 0; font-size:20px; line-height:1.85; color:var(--muted) }
 .jumps { display:none }
@@ -62,7 +62,7 @@
 figcaption { margin-top:10px }
 .copy h2 { font-size:25px; margin:38px 0 10px }
 .readme,.history { display:inline-block; font-weight:600; font-size:15px; margin-top:24px; text-underline-offset:5px }
-#reader a:hover { text-decoration:underline; text-decoration-color:#d7a51c; text-underline-offset:5px }
+#reader a:not(.next-story):hover { text-decoration:underline; text-decoration-color:#d7a51c; text-underline-offset:5px }
 #reader aside { border-top:3px solid var(--ink) }
 #reader aside h2 { margin:16px 0 20px; font-size:20px }
 #changes ol { list-style:none; padding:0; margin:0 }
@@ -86,12 +86,35 @@ figcaption { margin-top:10px }
 .bars i { position:absolute; inset:auto 0 0; background:var(--rule) }
 .bars i:after { content:""; display:block; width:max(2px,var(--portion)); background:var(--tint); transform-origin:left; animation:fill-bar .85s ease-out }
 @keyframes fill-bar { from { transform:scaleX(0) } }
-#reader small { display:block; margin-top:20px }
-.next-story { grid-column:1/-1; margin-top:50px; border-top:1px solid var(--rule); gap:20px; padding-top:26px }
-.next-story span:last-child { margin-left:auto; font-size:26px }
-.next-story strong { font-size:20px; overflow-wrap:anywhere }
+.story-end {
+  grid-column:1/-1;
+  display:flex;
+  justify-content:flex-end;
+  margin-top:44px;
+  border-top:1px solid var(--rule);
+  padding-top:24px;
+}
+.next-story {
+  max-width:100%;
+  gap:14px;
+  padding:13px 20px;
+  background:var(--card);
+  border:1px solid var(--rule);
+  border-radius:16px;
+  transition:transform .23s ease,background-color .23s,border-color .23s;
+}
 .next-story span { flex:none }
+.next-story span:first-child { font-size:14px }
+.next-story strong { font-size:18px; line-height:1.4; overflow-wrap:anywhere; text-wrap:balance }
+.next-story span:last-child { font-size:25px; line-height:1 }
+.next-story:is(:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--accent) 34%,var(--card));
+  border-color:var(--accent);
+  transform:translateX(4px);
+}
+.next-story:active { transform:scale(.98) }
 @media(max-width:900px){
+  .reader-arrow { display:none }
   .spread { display:block; max-width:700px }
   #reader aside { margin-top:40px }
   .jumps { display:flex; gap:24px; margin:0 0 18px }
@@ -101,8 +124,9 @@ figcaption { margin-top:10px }
 @media(max-width:600px){
   .mast-inner,.spread { width:90% }
   .mast-inner { height:60px }
-  .byline img { display:none }
-  .byline .wordmark { width:64px }
+  .byline { gap:1px }
+  .byline img { width:clamp(36px,11vw,48px) }
+  .byline .wordmark { width:clamp(48px,15vw,64px) }
   .reader-tools { gap:12px }
   .reader-tools svg { width:19px }
   .back,.reader-tools { font-size:13px }
@@ -112,6 +136,7 @@ figcaption { margin-top:10px }
   .copy h2 { font-size:21px }
   .dates { font-size:12px }
   .folio { font-size:15px; gap:10px }
-  .next-story { gap:12px }
-  .next-story strong { font-size:17px }
+  .next-story { gap:10px; padding:12px 14px }
+  .next-story strong { font-size:16px }
+  .next-story span:first-child { font-size:13px }
 }

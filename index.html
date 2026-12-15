@@ -93,9 +93,9 @@
 <section id="reader" hidden aria-label="项目详情">
   <header class="mast">
     <div class="mast-inner">
-      <a class="back" href="#projects"><span aria-hidden="true">←</span> <span id="return-label"></span></a>
+      <a class="back" href="#projects"><span class="reader-arrow" aria-hidden="true">←</span> <span id="return-label"></span></a>
       <div class="byline"><img src="avatar.png" alt=""><svg class="wordmark" viewBox="0 0 340 155" role="img" aria-label="Vyen"><use href="#vyen-ink"/></svg></div>
-      <div class="reader-tools"><a class="source" target="_blank" rel="noopener">GitHub ↗</a></div>
+      <div class="reader-tools"><a class="source" target="_blank" rel="noopener">GitHub<span class="reader-arrow" aria-hidden="true"> ↗</span></a></div>
     </div>
     <div class="progress"></div>
   </header>
@@ -106,27 +106,28 @@
       <div class="dates"></div>
       <p class="lead"></p>
       <div class="jumps">
-        <button data-to="changes">最近提交 ↓</button><button data-to="technology">技术栈 ↓</button>
+        <button data-to="changes">最近提交<span class="reader-arrow" aria-hidden="true"> ↓</span></button><button data-to="technology">技术栈<span class="reader-arrow" aria-hidden="true"> ↓</span></button>
       </div>
       <figure><div class="cover"></div><figcaption></figcaption></figure>
       <div class="copy"></div>
-      <a class="readme" target="_blank" rel="noopener">查看原始 README ↗</a>
+      <a class="readme" target="_blank" rel="noopener">查看原始 README<span class="reader-arrow" aria-hidden="true"> ↗</span></a>
     </article>
     <aside>
       <section id="changes">
         <h2>最近提交</h2>
         <ol></ol>
-        <a class="history" target="_blank" rel="noopener">全部提交 ↗</a>
+        <a class="history" target="_blank" rel="noopener">全部提交<span class="reader-arrow" aria-hidden="true"> ↗</span></a>
       </section>
       <section id="technology">
         <h2>技术栈</h2>
         <p class="stack"></p>
         <div class="chart"></div>
         <div class="bars"></div>
-        <small></small>
       </section>
     </aside>
-    <a class="next-story"><span>下一篇</span><strong></strong><span>→</span></a>
+    <div class="story-end">
+      <a class="next-story"><span>下一篇</span><strong></strong><span class="reader-arrow" aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>
 <dialog><form method="dialog"><button aria-label="关闭">×</button></form><article></article></dialog>

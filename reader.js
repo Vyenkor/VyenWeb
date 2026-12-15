@@ -49,9 +49,6 @@ function showChart(values,files=false){
   });
   chart.style.background='conic-gradient('+segments.join(',')+')';
   chart.innerHTML='<div><strong>'+(files?total:rows.length)+'</strong>'+(files?'个':'种')+unit+'</div>';
-  findInReader('#technology small').textContent=files?
-    '按 archives 与 blocks 目录中的归档、程序块和类型文件计数，含不同版本。':
-    '按 GitHub 统计的各语言代码字节数计算。';
 }
 
 // Show the bundled snapshot first, including when GitHub is unreachable.
