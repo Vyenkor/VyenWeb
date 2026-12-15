@@ -40,7 +40,9 @@
 .folio { gap:16px; font-weight:650; letter-spacing:.02em; font-size:17px }
 .folio strong { font-size:14px; padding:2px 9px; background:var(--accent); transform:rotate(-3deg); flex:none }
 .story h1 {
-  font:700 clamp(36px,3.6vw,54px)/1.32 Georgia,"Songti SC","SimSun",serif;
+  font-size:clamp(36px,3.6vw,54px);
+  font-weight:600;
+  line-height:1.32;
   margin:18px 0;
   letter-spacing:-.025em;
   white-space:pre-line;

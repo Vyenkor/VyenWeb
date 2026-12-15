@@ -1,7 +1,7 @@
 * { box-sizing:border-box }
 :root { --paper:#f8f7f3; --card:white; --ink:#191918; --muted:#575651; --line:#e4e2db; --accent:#ffe178; --dots:#deddd7 }
 body.dark { --paper:#191918; --card:#272725; --ink:#fffefa; --muted:#d1cfc8; --line:#41413e; --accent:#94721a; --dots:#373734; color-scheme:dark }
-body { margin:0; color:var(--ink); background:radial-gradient(var(--dots) .8px,transparent 1px) center top/20px 20px var(--paper); font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif }
+body { margin:0; color:var(--ink); background:radial-gradient(var(--dots) .8px,transparent 1px) center top/20px 20px var(--paper); font:16px/1.65 "PingFang SC","PingFang TC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif }
 main,footer,#content { width:min(1680px,85.5vw); margin:auto }
 .actions,button,nav,.profile-body { display:flex;align-items:center }
 a,button { color:inherit; text-decoration:none; cursor:pointer }
