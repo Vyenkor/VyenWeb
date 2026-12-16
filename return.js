@@ -66,6 +66,6 @@ function addReturnFlight(scroller, host, focusTarget) {
 }
 
 addReturnFlight(feed,main,feed);
-addReturnFlight(reader,reader,findInReader('h1'));
+addReturnFlight(readerScroll,reader,findInReader('h1'));
 addReturnFlight(dialog,dialog,dialog.querySelector('form button'));
 addReturnFlight(profile,profile,document.querySelector('#resume'));

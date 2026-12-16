@@ -2,12 +2,18 @@
   position:fixed;
   inset:0;
   z-index:5;
-  overflow-y:auto;
-  overscroll-behavior:contain;
   background:var(--paper);
-  scroll-padding-top:90px;
   --rule:color-mix(in srgb,var(--ink) 18%,var(--paper));
 }
+/* Only the article scrolls. Keep both controls inside the full-screen layer. */
+.reader-scroll {
+  position:absolute;
+  inset:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scroll-padding-top:90px;
+}
+#reader .return-flight { position:absolute }
 .mast {
   position:sticky;
   top:0;
@@ -154,7 +160,7 @@ figcaption { margin-top:10px }
 }
 /* Keep the repository shortcut outside the animated article. */
 #reader .source {
-  position:fixed;
+  position:absolute;
   z-index:3;
   right:max(16px,env(safe-area-inset-right));
   bottom:calc(24px + env(safe-area-inset-bottom));
@@ -191,18 +197,9 @@ figcaption { margin-top:10px }
 #reader .return-flight { bottom:calc(100px + env(safe-area-inset-bottom)) }
 #reader .reader-tools button { min-width:44px }
 @media(max-width:1370px){
-  #reader {
-    --dock-height:calc(74px + env(safe-area-inset-bottom));
-    bottom:var(--dock-height);
+  .reader-scroll {
+    bottom:calc(74px + env(safe-area-inset-bottom));
     scroll-padding-bottom:14px;
-  }
-  #reader::after {
-    content:"";
-    position:fixed;
-    z-index:2;
-    inset:auto 0 0;
-    height:var(--dock-height);
-    background:var(--paper);
   }
   #reader:not([hidden]) ~ .font-notice { top:calc(78px + env(safe-area-inset-top)); bottom:auto }
   #reader .source {

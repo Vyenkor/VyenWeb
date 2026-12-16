@@ -1,5 +1,6 @@
 const reader=document.querySelector('#reader');
 const findInReader=selector=>reader.querySelector(selector);
+const readerScroll=findInReader('.reader-scroll');
 const homepageTitle=document.title;
 const dates=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',dateStyle:'long'});
 const formatDate=value=>dates.format(new Date(value));
@@ -143,7 +144,7 @@ function routeStory(){
   findInReader('.next-story').href='#'+page+'/'+next[2];
   findInReader('.next-story strong').textContent=next[0];
   reader.hidden=false;
-  reader.scrollTop=0;
+  readerScroll.scrollTop=0;
   findInReader('h1').focus({preventScroll:true});
   updateReadingProgress();
   request=new AbortController();
@@ -151,10 +152,10 @@ function routeStory(){
 }
 
 function updateReadingProgress(){
-  const range=reader.scrollHeight-reader.clientHeight;
-  findInReader('.progress').style.transform='scaleX('+(range?reader.scrollTop/range:0)+')';
+  const range=readerScroll.scrollHeight-readerScroll.clientHeight;
+  findInReader('.progress').style.transform='scaleX('+(range?readerScroll.scrollTop/range:0)+')';
 }
-reader.addEventListener('scroll',updateReadingProgress,{passive:true});
+readerScroll.addEventListener('scroll',updateReadingProgress,{passive:true});
 if(window.ResizeObserver)new ResizeObserver(updateReadingProgress).observe(findInReader('.spread'));
 else window.addEventListener('resize',updateReadingProgress);
 reader.querySelectorAll('[data-to]').forEach(button=>{
