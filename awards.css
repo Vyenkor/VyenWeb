@@ -81,3 +81,59 @@ nav [data-page="awards"][aria-current] svg { animation:prize-bounce .65s ease-ou
   .prize-skills h2 { font-size:19px }
   .prize-cert { padding:16px; gap:14px }
 }
+
+/* The celebration belongs to this tab and leaves with it. */
+.prize-sky { position:fixed; inset:0; z-index:4; overflow:hidden; pointer-events:none; user-select:none }
+.prize-sky span { position:absolute; top:-76px; width:16px; height:54px }
+.prize-sky svg { width:100%; height:100%; overflow:visible }
+.prize-sky i { display:block; width:7px; height:14px; border-radius:2px; background:currentColor }
+.prize-sky span:nth-child(3n) i { width:9px; height:9px; border-radius:50% }
+.prize-feature {
+  position:relative; isolation:isolate; overflow:hidden;
+  background:radial-gradient(ellipse 46% 135% at 19% 58%,color-mix(in srgb,var(--accent) 66%,transparent),transparent),
+    linear-gradient(114deg,var(--card) 55%,color-mix(in srgb,var(--accent) 28%,var(--card)));
+}
+.prize-feature::before {
+  content:""; position:absolute; inset:0; z-index:-1; opacity:.32;
+  background:radial-gradient(#7097c8 1px,transparent 1.3px) 0 0/15px 15px;
+  mask-image:linear-gradient(100deg,black,transparent 48%,transparent 73%,black);
+}
+.prizes .prize-ribbons {
+  position:absolute; right:-1%; height:105%; width:20%; top:-2%; z-index:-1;
+  transform-origin:80% 0; animation:sash-drift 4s ease-in-out infinite alternate;
+}
+.prize-ribbons .sash,.prize-ribbons .sash-fold { stroke:#87b8ef; stroke-width:14 }
+.prize-ribbons .sash-fold { stroke:#507dbb }
+.prize-ribbons .stream { stroke:#55aaa9; stroke-width:4; stroke-dasharray:500; animation:sash-draw 1.3s ease-out }
+.prize-feature>div { width:49% }
+.prize-feature>div>* { animation:prize-up .55s .18s backwards }
+.prize-feature>div :is(time,strong) { display:inline-block }
+.prize-feature>div strong { animation-delay:.36s }
+.cup-orbit { stroke:#649bda; stroke-width:1.8; transform-origin:120px 83px; animation:orbit-rock 4s ease-in-out infinite alternate }
+.cup-orbit ellipse { stroke-dasharray:5 8; animation:orbit-roll 7s linear infinite }
+.cup-orbit circle { fill:var(--card) }
+.cup-light { fill:#fff; stroke:none; animation:cup-sheen 4s .7s ease-in-out infinite both }
+.prize-stars .wash { fill:#97c9ff }
+.prizes .ink-in,.ink-in .prize-icon { animation-delay:var(--beat) }
+.ink-in strong::before { animation-delay:calc(.24s + var(--beat)) }
+.ink-in .prize-network path:last-child,.ink-in .prize-diploma path:last-child {
+  stroke-dasharray:72; animation:prize-trace 1s calc(.35s + var(--beat)) backwards;
+}
+.ink-in .prize-medal .wash:last-child,.ink-in .prize-bulb .wash {
+  transform-box:fill-box; transform-origin:center;
+  animation:prize-pop .55s calc(.4s + var(--beat)) backwards;
+}
+.ink-in .prize-bot path:nth-child(3) { animation:bot-wave .65s calc(.5s + var(--beat)) }
+@keyframes bot-wave { 45% { transform:translateX(2px) } }
+@keyframes prize-trace { from { stroke-dashoffset:72 } }
+@keyframes cup-sheen { 0% { transform:translateX(-60px); opacity:0 } 6% { opacity:.62 } 32%,100% { transform:translateX(150px); opacity:0 } }
+@keyframes orbit-rock { from { transform:rotate(-6deg) } to { transform:rotate(8deg) } }
+@keyframes orbit-roll { to { stroke-dashoffset:-130 } }
+@keyframes sash-draw { from { stroke-dashoffset:500 } }
+@keyframes sash-drift { from { transform:rotate(-2deg) } to { transform:rotate(3deg) } }
+@media(max-width:760px){
+  .prizes .prize-ribbons { right:-6%; top:-16%; height:80%; width:19% }
+  .prize-feature>div { width:auto; padding-right:4% }
+  .prize-sky span { width:12px; height:42px }
+}
+@media(prefers-reduced-motion:reduce){ .prize-sky,.cup-light { display:none } }
