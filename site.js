@@ -1,16 +1,22 @@
 const github='https://github.com/Vyenkor/';
+const resumeSummaries={
+  "WorkPack": "在 Windows 上管理项目交付资料。把文件模板、待办和历史版本放在一起，随时查看哪些文件待复核、哪些还在等签字。",
+  "TIA-Portal-SiemensLibrary": "为博途 V21 整理的 PLC 控制块库，涵盖流程控制、运动控制和单电控气缸。提供可导入的全局库、XML 程序块和 UDT 源文件。",
+  "TIA-Portal-V21MCP": "基于 tiaportal-mcp 适配博途 V21。通过 MCP 浏览工程结构、查看 PLC 变量表、导入导出程序块并编译 PLC 软件。",
+  "TIA-Export-Fb2Xml": "用 PowerShell 和 WinForms 做的程序块导入导出工具。通过 TIA Openness 将 FB、FC 和 OB 导出为 XML，也可以批量导入到指定程序组。"
+};
 const sections={
   projects:[
-    ['WorkPack','在 Windows 上管理项目交付资料。把文件模板、待办和历史版本放在一起，随时查看哪些文件待复核、哪些还在等签字。','WorkPack','previews/workpack.png'],
-    ['TIA Portal Siemens Library','为博途 V21 整理的 PLC 控制块库，涵盖流程控制、运动控制和单电控气缸。提供可导入的全局库、XML 程序块和 UDT 源文件。','TIA-Portal-SiemensLibrary'],
-    ['TIA Portal V21 MCP','基于 tiaportal-mcp 适配博途 V21。通过 MCP 浏览工程结构、查看 PLC 变量表、导入导出程序块并编译 PLC 软件。','TIA-Portal-V21MCP'],
-    ['TIA Export Fb2Xml','用 PowerShell 和 WinForms 做的程序块导入导出工具。通过 TIA Openness 将 FB、FC 和 OB 导出为 XML，也可以批量导入到指定程序组。','TIA-Export-Fb2Xml']
+    ['WorkPack','WorkPack 是一款用 Electron、Vue 3 和 TypeScript 开发的 Windows 项目资料管理软件。项目经理和主管可以按项目或经办人跟进复核、签字和归档进度，现场实施人员可以用模板编写交付清单和验收记录。软件内置 Git 版本控制，既能导出旧稿，也能从任意历史版本接着修改，保留每次交付的记录。','WorkPack','previews/workpack.png'],
+    ['TIA Portal Siemens Library','这套西门子 PLC 控制块库面向使用博途 V21 的电气工程师，收录了用梯形图和 SCL 编写的流程控制、运动控制及单电控气缸模块。搭建新设备程序时，可以直接导入全局库，选用需要的控制块。维护旧工程时，可以对照各版 XML 程序块和 UDT 源文件，查看接口和数据结构改了哪些地方。','TIA-Portal-SiemensLibrary'],
+    ['TIA Portal V21 MCP','基于开源项目 tiaportal-mcp 适配博途 V21，用 C# 和 TIA Openness 把 PLC 工程接入支持 MCP 的 AI 助手。自动化工程师可以在对话中查询变量表、定位程序块，再按需导入或导出 XML、编译 PLC 程序。电脑上同时开着多个博途窗口时，服务会优先连接已打开工程的实例。','TIA-Portal-V21MCP'],
+    ['TIA Export Fb2Xml','现场交接只涉及几个程序块时，电气工程师可以用这款 Windows 工具单独导出 FB、FC 和 OB，按交付范围整理成 XML 文件。工具用 PowerShell 和 WinForms 开发，通过 TIA Openness 读写博途工程。批量导入时，可以选择目标程序组，决定是否覆盖同名块，以及导入后是否保存工程。','TIA-Export-Fb2Xml']
   ],
   works:[
-    ['Emotionball 桌面宠物','基于 emotion-ball 开发的 Windows 桌面宠物。它会跟随 Codex 的工作状态和当前使用的应用切换表情，还能用气泡提示任务进度。','Emotionball-Deskpet','previews/deskpet.png'],
-    ['Codex Sidebar Chat','在 Obsidian 侧边栏里与 Codex 对话。可以把当前笔记作为上下文，也能接着本地已有的会话继续聊。','obsidian-codex-chat','previews/codex.jpg'],
-    ['Wiki2Markdown','输入维基百科词条名或链接，就能将正文和配图保存到本地。生成的 Markdown 可直接在 Obsidian 中阅读，参考文献保留原始链接。','Wiki2Markdown','previews/wiki.png'],
-    ['Vyen Web','这个个人网站用原生 HTML、CSS 和 JavaScript 搭建。手写签名、滚动收起的资料栏和昼夜切换动画都在浏览器里完成。','VyenWeb']
+    ['Emotionball 桌面宠物','给经常在多个窗口间切换的 Codex 用户做的 Windows 桌宠。它基于 emotion-ball 开发，用 C# 和 WebView2 把小球放在桌面上。你在别的窗口工作时，气泡会显示 Codex 正在处理的任务，提醒你什么时候需要回复。空闲时，小球会根据当前应用切换表情，双击还能切换置顶状态。','Emotionball-Deskpet','previews/deskpet.png'],
+    ['Codex Sidebar Chat','这是一款用 JavaScript 开发的 Obsidian 桌面插件，把本机的 Codex CLI 接到笔记侧边栏。写技术文档时，打开「当前笔记」开关，就能带着整篇笔记提问，边看回答边修改原文。想继续上次的讨论，也可以从历史记录里打开同一笔记库下的命令行或编辑器会话。','obsidian-codex-chat','previews/codex.jpg'],
+    ['Wiki2Markdown','为用 Obsidian 整理资料的人开发的维基百科词条导出工具，用 Python 和 Tkinter 编写。输入词条名或网址，工具会去掉导航和编辑按钮，把正文保存为 Markdown，配图下载到本地。断网后仍能读图文，联网时可以沿着脚注和参考文献链接回到原始资料。也支持从命令行调用。','Wiki2Markdown','previews/wiki.png'],
+    ['Vyen Web','我用原生 HTML、CSS 和 JavaScript 搭建了这个个人网站，托管在 GitHub Pages。想了解我做过哪些自动化项目、开发过哪些桌面工具，可以从列表进入详情，查看使用场景、技术栈和最近提交。网站把手绘头像、交互动效和文章内容打包进首页，网络较慢时，预览图还没加载完也能先读正文。','VyenWeb']
   ],
   blog:[]
 };
@@ -61,7 +67,7 @@ function render(){
   sections[page].forEach(([title,description,target,detail],index)=>{
     const card=document.createElement('a');
     card.className='card';
-    card.innerHTML='<div><h2></h2><p></p></div>';
+    card.innerHTML='<div><div class="card-heading"><h2></h2></div><p></p></div>';
     const preview=document.createElement('div');
     preview.className='preview';
     if(page!=='blog' && detail){
@@ -85,7 +91,17 @@ function render(){
         event.preventDefault();
         openArticle(title,[target,detail].filter(Boolean));
       };
-    }else card.href='#'+page+'/'+target;
+    }else{
+      card.href='#'+page+'/'+target;
+      card.querySelector('.card-heading').insertAdjacentHTML('beforeend',`
+        <span class="detail-cue">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5 3Q10 2 15 2L20 7Q20 15 19 22L4 21Z" fill="var(--card)"/>
+            <path d="M15 2L14.8 7.5 20 7" fill="#ffdc55"/>
+            <path d="M8 11L16 10.7M8 15L13.5 14.8"/>
+          </svg>查看详情
+        </span>`);
+    }
     content.append(card);
   });
   updateEdges();
@@ -105,7 +121,7 @@ document.querySelector('#resume').onclick=()=>{
     '工业自动化与软件开发',
     '专注西门子 PLC 控制系统，熟悉 TIA Portal、WinCC、HMI 画面、工业通信与现场调试。平时用 Python 和 Web 技术开发工程辅助工具。',
     ...(sections.projects.length ? ['代表项目'] : []),
-    ...sections.projects.map(([title,description])=>title+'　'+description)
+    ...sections.projects.map(([title,,repo])=>title+'　'+resumeSummaries[repo])
   ]);
   const link=document.createElement('a');
   link.href=github;
