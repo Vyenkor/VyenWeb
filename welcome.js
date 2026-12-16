@@ -42,7 +42,6 @@ function landArtwork(node,target,bend,delay){
   const from=node.getBoundingClientRect(), to=target.getBoundingClientRect();
   const dx=to.left+to.width/2-from.left-from.width/2;
   const dy=to.top+to.height/2-from.top-from.height/2;
-  const title=target.matches('h1 span');
   const signature=target.matches('.wordmark');
   // A rotated SVG's bounding box includes its slanted corners.
   const startWidth=parseFloat(getComputedStyle(node).width);
@@ -57,7 +56,6 @@ function landArtwork(node,target,bend,delay){
     const angle=startAngle*(1-t)+(signature?-5*t:0)-arc*3;
     return {transform:'translate('+x+'px,'+y+'px) scale('+s+') rotate('+angle+'deg)'};
   });
-  if(title)node.animate([{opacity:1},{opacity:0}],{duration:88,delay:656,fill:'forwards'});
   return node.animate(frames,{
     duration:660,delay,easing:'cubic-bezier(.38,.03,.18,1)',fill:'both'
   });
@@ -76,7 +74,10 @@ async function enterHomepage(){
     const mark=main.querySelector('.identity .wordmark');
     const mobile=!mark.clientWidth;
     const face=landArtwork(welcome.querySelector('.face'),main.querySelector('.identity img'),mobile?16:-10,0);
-    const name=landArtwork(welcome.querySelector('.signature'),mobile?main.querySelector('h1 span'):mark,mobile?-12:12,52);
+    const signature=welcome.querySelector('.signature');
+    const name=mobile
+      ? signature.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-out',fill:'forwards'})
+      : landArtwork(signature,mark,12,52);
     const portrait=welcome.querySelector('.face img');
     portrait.animate([
       {transform:getComputedStyle(portrait).transform,filter:'invert(0)'},

@@ -88,7 +88,6 @@ body:has(#welcome.leaving) .identity { visibility:hidden }
 main.revealed .intro h1 { animation:rise .38s .41s backwards }
 @media(max-width:640px){
   main.revealed .intro h1 { animation-name:paper-in }
-  main.revealed .intro h1 span { animation:paper-in .11s .70s backwards }
 }
 main.revealed .intro h1 span:after {
   transform-origin:left;
