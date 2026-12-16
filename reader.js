@@ -98,7 +98,7 @@ function routeStory(){
   request?.abort();
   if(index<0 || !Object.prototype.hasOwnProperty.call(stories,repo)){
     // A browser can reopen the return link as a fresh document.
-    if(main.hidden && (location.hash==='#projects' || location.hash==='#works'))showHomepage();
+    if(main.hidden && (location.hash==='#projects' || location.hash==='#works' || location.hash==='#awards'))showHomepage();
     if(!activeStory)return;
     reader.hidden=true;
     main.inert=false;

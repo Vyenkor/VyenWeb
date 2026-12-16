@@ -17,7 +17,8 @@ const sections={
     ['Wiki2Markdown','为用 Obsidian 整理资料的人开发的维基百科词条导出工具，用 Python 和 Tkinter 编写。输入词条名或网址，工具会去掉导航和编辑按钮，把正文保存为 Markdown，配图下载到本地。断网后仍能读图文，联网时可以沿着脚注和参考文献链接回到原始资料。也支持从命令行调用。','Wiki2Markdown','previews/wiki.png'],
     ['Vyen Web','我用原生 HTML、CSS 和 JavaScript 搭建了这个个人网站，托管在 GitHub Pages。想了解我做过哪些自动化项目、开发过哪些桌面工具，可以从列表进入详情，查看使用场景、技术栈和最近提交。网站把手绘头像、交互动效和文章内容打包进首页，网络较慢时，预览图还没加载完也能先读正文。','VyenWeb']
   ],
-  blog:[]
+  blog:[],
+  awards:[]
 };
 const feed=document.querySelector('.feed');
 const content=document.querySelector('#content');
@@ -62,6 +63,11 @@ function render(){
   });
   feed.scrollTop=0;
   content.textContent='';
+  if(page==='awards'){
+    renderAwards(content,feed);
+    updateEdges();
+    return;
+  }
   // 项目、作品的第四项是可选预览图，博客从第三项开始存放正文段落。
   sections[page].forEach(([title,description,target,detail],index)=>{
     const card=document.createElement('a');

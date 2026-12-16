@@ -1,8 +1,8 @@
 // Run with Node.js before publishing. Keep the loading screen ahead of the bundle.
 import {readFileSync,writeFileSync} from 'node:fs';
 const read=name=>readFileSync(new URL(name,import.meta.url));
-const styles=['style.css','welcome.css','reader.css','return.css'];
-const scripts=['art.js','welcome.js','stories.js','site.js','reader.js','return.js'];
+const styles=['style.css','awards.css','welcome.css','reader.css','return.css'];
+const scripts=['art.js','welcome.js','stories.js','awards.js','site.js','reader.js','return.js'];
 function inline(names,tag){
   return names.map(name=>{
     const text=read(name).toString();
