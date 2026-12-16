@@ -198,8 +198,9 @@ figcaption { margin-top:10px }
 #reader .reader-tools button { min-width:44px }
 @media(max-width:1370px){
   .reader-scroll {
-    bottom:calc(74px + env(safe-area-inset-bottom));
-    scroll-padding-bottom:14px;
+    /* Text scrolls behind the controls. Only the end of the story needs space. */
+    --control-clearance:calc(86px + env(safe-area-inset-bottom,0px));
+    scroll-padding-bottom:var(--control-clearance);
   }
   #reader:not([hidden]) ~ .font-notice { top:calc(78px + env(safe-area-inset-top)); bottom:auto }
   #reader .source {
@@ -211,8 +212,17 @@ figcaption { margin-top:10px }
   #reader .return-flight {
     width:48px; height:48px;
     bottom:calc(14px + env(safe-area-inset-bottom));
-    right:calc(max(16px,env(safe-area-inset-right)) + 116px);
+    right:calc(max(16px,env(safe-area-inset-right)) + 120px);
   }
-  #reader .spread { padding-bottom:18px }
+  #reader .spread { padding-bottom:var(--control-clearance) }
+  #reader :is(.source,.return-flight) { touch-action:manipulation }
+  #reader :is(.source,.return-flight) svg { pointer-events:none }
+  #reader .return-flight { background:var(--card) }
+  #reader .source { transition:opacity .16s,transform .22s,border-color .22s }
+  #reader .yield-link:not(:focus-visible,.launching) {
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
 }
 @media print { #reader .source { display:none } }

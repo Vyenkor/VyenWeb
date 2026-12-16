@@ -68,6 +68,7 @@ async function refreshStory(repo,signal){
       title:story.commits.find(item=>item.sha===sha)?.title || commit.message.split('\n')[0]
     }));
     showChanges(repo,commits);
+    protectArticleLinks();
   });
   const languages=story.formats?null:read('/languages').then(data=>{
     if(!signal.aborted && JSON.stringify(data)!==JSON.stringify(story.languages))showChart(data);
@@ -151,12 +152,33 @@ function routeStory(){
   refreshStory(repo,request.signal);
 }
 
+// Keep each floating control in place. Let article links take priority when
+// they pass underneath, including newly fetched commit links.
+const narrowReader=matchMedia('(max-width:1370px)');
+function protectArticleLinks(){
+  const controls=reader.querySelectorAll('.source,.return-flight');
+  const links=narrowReader.matches
+    ? Array.from(readerScroll.querySelectorAll('.spread a,.spread button'),el=>el.getBoundingClientRect())
+    : [];
+  for(const control of controls){
+    const {offsetLeft:x,offsetTop:y,offsetWidth:w,offsetHeight:h}=control;
+    const blocked=links.some(link=>link.width && link.left<x+w+4 && link.right>x-4 &&
+      link.top<y+h+4 && link.bottom>y-4);
+    control.classList.toggle('yield-link',blocked);
+  }
+}
+
 function updateReadingProgress(){
+  if(!reader.hidden)protectArticleLinks();
   const range=readerScroll.scrollHeight-readerScroll.clientHeight;
   findInReader('.progress').style.transform='scaleX('+(range?readerScroll.scrollTop/range:0)+')';
 }
 readerScroll.addEventListener('scroll',updateReadingProgress,{passive:true});
-if(window.ResizeObserver)new ResizeObserver(updateReadingProgress).observe(findInReader('.spread'));
+if(window.ResizeObserver){
+  const readingSize=new ResizeObserver(updateReadingProgress);
+  readingSize.observe(findInReader('.spread'));
+  readingSize.observe(readerScroll);
+}
 else window.addEventListener('resize',updateReadingProgress);
 reader.querySelectorAll('[data-to]').forEach(button=>{
   button.onclick=()=>document.getElementById(button.dataset.to).scrollIntoView({
