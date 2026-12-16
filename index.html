@@ -712,7 +712,7 @@ main.revealed nav,.card.opening { animation:rise .6s .15s backwards }
 figcaption { margin-top:10px }
 .copy h2 { font-size:25px; margin:38px 0 10px }
 .readme,.history { display:inline-block; font-weight:600; font-size:15px; margin-top:24px; text-underline-offset:5px }
-#reader a:not(.next-story,.back):hover { text-decoration:underline; text-decoration-color:#d7a51c; text-underline-offset:5px }
+#reader a:not(.next-story,.back,.source):hover { text-decoration:underline; text-decoration-color:#d7a51c; text-underline-offset:5px }
 #reader aside { border-top:3px solid var(--ink) }
 #reader aside h2 { margin:16px 0 20px; font-size:20px }
 #changes ol { list-style:none; padding:0; margin:0 }
@@ -790,6 +790,74 @@ figcaption { margin-top:10px }
   .next-story strong { font-size:16px }
   .next-story span:first-child { font-size:13px }
 }
+/* Keep the repository shortcut outside the animated article. */
+#reader .source {
+  position:fixed;
+  z-index:3;
+  right:max(16px,env(safe-area-inset-right));
+  bottom:calc(24px + env(safe-area-inset-bottom));
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  width:60px;
+  height:64px;
+  border-radius:21px 19px 22px 18px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  box-shadow:0 3px 12px #23160014;
+  font-size:13px;
+  line-height:1.35;
+  font-weight:650;
+  animation:story-in .36s ease-out;
+  transition:transform .22s,border-color .22s;
+}
+.source svg { width:25px; height:25px; transition:transform .25s }
+.source span { position:relative; isolation:isolate }
+.source span::before {
+  content:""; position:absolute; z-index:-1;
+  inset:auto -3px 0; height:7px; background:var(--accent);
+  border-radius:38% 12% 45% 18%;
+  transform:rotate(-3deg); transition:transform .22s;
+}
+#reader .source:is(:hover,:focus-visible) { transform:translateY(-2px); border-color:#e6b82e }
+.source:is(:hover,:focus-visible) svg { transform:rotate(-9deg) }
+.source:is(:hover,:focus-visible) span::before { transform:rotate(-2deg) scaleY(1.6) }
+#reader .source:active { transform:scale(.95) }
+#reader .return-flight { bottom:calc(100px + env(safe-area-inset-bottom)) }
+#reader .reader-tools button { min-width:44px }
+@media(max-width:1370px){
+  #reader {
+    --dock-height:calc(74px + env(safe-area-inset-bottom));
+    bottom:var(--dock-height);
+    scroll-padding-bottom:14px;
+  }
+  #reader::after {
+    content:"";
+    position:fixed;
+    z-index:2;
+    inset:auto 0 0;
+    height:var(--dock-height);
+    background:var(--paper);
+  }
+  #reader:not([hidden]) ~ .font-notice { top:calc(78px + env(safe-area-inset-top)); bottom:auto }
+  #reader .source {
+    flex-direction:row; gap:7px; width:106px; height:46px;
+    bottom:calc(15px + env(safe-area-inset-bottom));
+    border-radius:23px; font-size:15px;
+  }
+  .source svg { width:22px; height:22px }
+  #reader .return-flight {
+    width:48px; height:48px;
+    bottom:calc(14px + env(safe-area-inset-bottom));
+    right:calc(max(16px,env(safe-area-inset-right)) + 116px);
+  }
+  #reader .spread { padding-bottom:18px }
+}
+@media print { #reader .source { display:none } }
+
 </style>
 <style data-source="return.css">
 .return-flight {
@@ -853,7 +921,6 @@ figcaption { margin-top:10px }
 }
 @media(max-width:1100px){
   .return-flight { width:48px; height:48px; bottom:calc(14px + env(safe-area-inset-bottom)) }
-  #reader .spread { padding-bottom:calc(82px + env(safe-area-inset-bottom)) }
 }
 @media print { .return-flight { display:none!important } }
 
@@ -895,7 +962,7 @@ figcaption { margin-top:10px }
 <main hidden tabindex="-1">
   <section class="hero">
     <div class="actions">
-    <a href="https://github.com/Vyenkor" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.98 1.68 2.58 1.2 3.21.92.1-.71.39-1.2.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.51 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.51.23 2.63.12 2.91.71.77 1.13 1.75 1.13 2.95 0 4.23-2.57 5.16-5.02 5.43.4.35.75 1.02.75 2.06v3c0 .3.2.64.76.53A11 11 0 0 0 12 1"/></svg></a>
+    <a href="https://github.com/Vyenkor" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path id="github-mark" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.98 1.68 2.58 1.2 3.21.92.1-.71.39-1.2.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.51 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.51.23 2.63.12 2.91.71.77 1.13 1.75 1.13 2.95 0 4.23-2.57 5.16-5.02 5.43.4.35.75 1.02.75 2.06v3c0 .3.2.64.76.53A11 11 0 0 0 12 1"/></svg></a>
     <button id="theme" aria-label="切换深色模式"><svg viewBox="0 0 24 24"><path d="M20.8 14a9 9 0 0 1-11-11A9.2 9.2 0 1 0 20.8 14Z"/></svg></button>
   </div>
     <button class="compact-brand" aria-label="展开个人资料" aria-controls="profile" inert>
@@ -939,10 +1006,14 @@ figcaption { margin-top:10px }
     <div class="mast-inner">
       <a class="back" href="#projects"><span class="reader-arrow" aria-hidden="true">←</span> <span id="return-label"></span></a>
       <div class="byline"><img data-avatar alt=""><svg class="wordmark" viewBox="0 0 340 155" role="img" aria-label="Vyen"><use href="#vyen-ink"/></svg></div>
-      <div class="reader-tools"><a class="source" target="_blank" rel="noopener">GitHub<span class="reader-arrow" aria-hidden="true"> ↗</span></a></div>
+      <div class="reader-tools"></div>
     </div>
     <div class="progress"></div>
   </header>
+  <a class="source" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><use href="#github-mark"/></svg>
+    <span>GitHub</span>
+  </a>
   <div class="spread">
     <article class="story">
       <div class="folio"><strong></strong><span></span></div>
@@ -1153,22 +1224,30 @@ welcome.addEventListener('click',enterHomepage,{once:true});
 <script data-source="stories.js">
 const stories = {
   "Wiki2Markdown": {
-    "headline": "把维基百科词条\n带进 Obsidian",
-    "lead": "一篇词条保存到本地后，配图应该能离线打开，引用也应该能带你回到原文。Wiki2Markdown 在导出时分别处理这两类链接。",
-    "stack": "Python · Tkinter · Markdown",
-    "caption": "Wiki2Markdown 将百科网页转换为带本地图片的笔记。",
+    "headline": "把维基百科的图文\n一起存进 Obsidian",
+    "lead": "整理一篇技术词条时，我想把插图留在笔记里，也想在需要核对出处时回到原文。Wiki2Markdown 用 Python 把维基百科页面转成 Markdown，下载配图，同时保留通往其他词条和参考资料的链接。",
+    "stack": "Python · Tkinter · Beautiful Soup · Markdown",
+    "caption": "左边是维基百科页面，右边是转换后的 Markdown 正文与图片引用。",
     "body": [
       [
-        "先留下正文",
-        "输入词条名或完整网址，程序会读取页面，移除编辑按钮、导航框、分类链接和打印页脚。中文页面默认将繁体转换为简体，脚注序号也会保留。"
+        "从一个词条开始",
+        "以「人工智能」为例，打开 Tkinter 桌面窗口，输入词条名称并选择中文，或者直接粘贴完整网址。遇到几个同名词条时，先在浏览器里确认要保存的页面，再用网址导出，能把要读的版本选得更准。"
       ],
       [
-        "图片存到本地，词条链接指向原站",
-        "程序将图片下载到输出目录的 images 文件夹，再按 Obsidian 的嵌入语法引用。正文提到其他词条时，链接仍指向维基百科。这样点开一个陌生名词，就能接着读原文。"
+        "把网页整理成笔记",
+        "程序读取页面后，用 Beautiful Soup 处理网页结构，再把正文转换为 Markdown。编辑按钮、网页目录、分类链接和打印页脚会被移除。中文词条默认将繁体转为简体，文中的脚注序号会保留下来，方便对照参考资料。"
       ],
       [
-        "从导出到阅读",
-        "桌面界面和命令行都可以完成转换。把 Markdown 文件和 images 文件夹一起移入笔记库，保持两者的相对位置。下载时需要联网，保存好的正文与配图可以离线查看。"
+        "为什么配图能离线打开",
+        "导出目录中有一份以词条命名的 Markdown 文件，还有一个 images 文件夹。程序将插图下载到这个文件夹，使用 Obsidian 的嵌入语法写回笔记。把两者一起移入笔记库，并保持相对位置，断网后也能看到已下载的图片。"
+      ],
+      [
+        "想沿着资料继续查",
+        "正文里的其他百科词条仍指向维基百科。例如，读到「机器学习」时，可以联网点开它，再决定是否单独保存这一篇。碰到复杂表格、模板或引用时，建议对照网页核对一次排版，尤其是跨行的表头和脚注。"
+      ],
+      [
+        "给自己的批注留一份副本",
+        "再次导出同名词条会覆盖原来的 Markdown 文件。如果已经写了批注，可以把新版本导出到另一目录，再比较两份笔记。经常处理词条时也可以使用命令行，指定语言、输出目录，或用 --no-images 只保存文字。"
       ]
     ],
     "created": "2025-05-28T02:38:28Z",
@@ -1196,22 +1275,30 @@ const stories = {
     ]
   },
   "VyenWeb": {
-    "headline": "从一张手绘头像开始\n做一个个人网站",
-    "lead": "我想把现场工程、桌面软件和技术记录放在一个地方，让访客从作品列表选一件感兴趣的事，读完再决定要不要看代码。",
+    "headline": "从一张手绘头像开始，\n把工程和作品放在一起",
+    "lead": "我是一名自动化工程师，平时写 PLC 程序，也做 Windows 桌面工具。来这里的人，有的想找可复用的控制块，有的想看看软件怎么用。我把项目和作品分成两栏，让访客先看到实际用途，再决定要读哪段实现。",
     "stack": "HTML · CSS · JavaScript · GitHub Pages",
-    "caption": "Vyen 的手写签名与手绘头像贯穿整个网站。",
+    "caption": "头像旁的手写签名也出现在开场和文章页。几处字标共用同一条 SVG 路径。",
     "body": [
       [
-        "先认识人，再看作品",
-        "进入网站时，黄色笔触划过纸面，Vyen 的签名逐笔出现。点击后，主页展示我的工作方向、个人简历，以及项目、作品和博客三个入口。"
+        "同一个问题，给两种读者看",
+        "拿 WorkPack 来说，项目经理关心的是哪些资料还没签字，开发者可能更想了解 Git 怎样保存文档版本。列表先说软件能帮谁做什么，点进详情再从一张交付清单讲到版本管理。文章旁边放着最近提交和技术栈，想看实现时可以直接打开仓库。"
       ],
       [
-        "给长列表留出空间",
-        "第一次向下滚动，资料区缩成一条带签名的顶栏。继续滚动时，只有列表移动。想看个人简介，可以点一下顶栏，也可以回到列表顶部后继续向上滚。"
+        "访客告诉我，列表看起来像正文",
+        "最初的列表只有标题、介绍和预览图。几位朋友看完首页才知道，每一行都能点开。后来我在名称旁加了「查看详情」，用一张折角纸和一笔黄色下划线标出来。手机用户能直接看见入口，点文字或图片也都能进入文章。"
       ],
       [
-        "让内容自己说明用途",
-        "有界面截图的工具直接展示运行画面。控制库和连接工具则用手绘图解释用途，例如信号波形和节点之间流动的虚线。整个站点由 GitHub Pages 托管。"
+        "让纸飞机有自己的方向",
+        "我从黑白头像里取出线条和星芒，再加一笔黄色。加载时，纸飞机绕着星星飞。进入主页后，它停在个人简介旁边。读到长文中段，右下角的小飞机朝上，外圈随着阅读进度逐渐闭合，点它就能回到开头。"
+      ],
+      [
+        "一张预览图曾经挡住整站",
+        "有朋友说网站一直停在加载画面。我试着让一张项目截图迟迟不返回，复现了同样的情况。现在构建脚本会把样式、脚本、压缩头像和文章快照一起写入首页。读者可以先看内容，等截图加载完成，再由截图替换手绘插图。"
+      ],
+      [
+        "从桌面两栏到手机单栏",
+        "网站用原生 HTML、CSS 和 JavaScript 编写，由 GitHub Pages 托管。宽屏下，正文和提交记录并排展示。手机上，提交和技术栈移到文章后面，导语下方保留两个跳转入口。读者可以直接看更新，也可以顺着正文读到下一篇。"
       ]
     ],
     "created": "2025-10-19T14:09:17Z",
@@ -1239,22 +1326,30 @@ const stories = {
     ]
   },
   "TIA-Portal-SiemensLibrary": {
-    "headline": "PLC 控制块的\n复用与版本审查",
-    "lead": "同一个控制块，工程师拿到项目里要能打开，做版本审查时又要能逐行比较。这个库为两种工作分别保留了合适的文件。",
+    "headline": "同一套 PLC 控制块，\n如何复用和查改动",
+    "lead": "新设备要沿用上一台的气缸动作，调试时又发现两台设备用的流程块版本不同。我把博途 V21 的全局库、程序块和数据类型按模块整理在一起，方便电气工程师导入，也方便接手的人查清版本差异。",
     "stack": "TIA Portal V21 · LAD · SCL · UDT",
-    "caption": "控制库涵盖流程控制、运动控制和单电控气缸。",
+    "caption": "三组控制库分别处理工艺流程、运动控制和单电控气缸。",
     "body": [
       [
-        "按控制对象找模块",
-        "FlowControl 管理流程控制，MotionControl 面向运动控制，SingleSolCyl 对应单电控气缸。流程库同时保存了从 v0.1.1 到 v0.1.3 的多个版本，便于追踪同一模块的变化。"
+        "先按设备动作选模块",
+        "一台设备既有工序切换，也有轴运动和气缸伸缩。编写工序逻辑时，从 FlowControl 查找流程块。处理轴动作时，看 MotionControl。遇到单电控气缸，直接打开 SingleSolCyl，查看对应的梯形图和 SCL 程序块。"
       ],
       [
-        "在博途中打开完整的库",
-        "需要导入时，在 archives 目录选择对应的 .zal21 归档。要直接浏览展开后的全局库，可以打开 libraries 里的 .al21 文件。System、Vci、XRef 等子目录属于库结构，复制时要一起保留。"
+        "新工程从全局库开始",
+        "准备在博途 V21 中复用一组控制块，可以在 archives 目录按模块和版本选择 .zal21 归档。用博途恢复全局库后，把需要的块和数据类型拖入目标工程。若只用到气缸模块，选取该模块对应的归档即可。"
       ],
       [
-        "在 Git 中比较改动",
-        "程序块的 XML 导出文件和 UDT 类型源文件分别存放。审查时可以先比较同一模块的接口和数据结构，再回到博途中查看具体逻辑。"
+        "交接时把版本说清楚",
+        "例如，旧设备用的是 FlowControl v0.1.1，新设备准备采用 v0.1.3。仓库保留了这两个版本和中间的 v0.1.2。接手时先记下原工程使用的版本，再按版本顺序比较导出文件，就能缩小需要回到博途中逐项核对的范围。"
+      ],
+      [
+        "用 XML 和 UDT 对照接口",
+        "程序块的 XML 导出文件保存在 blocks 下的 xml 目录。查看 Git 差异时，先找新增、删除或改名的接口。接口引用了自定义数据类型时，再打开 udt 目录中的类型源文件，对照成员名称和类型，最后回到调用处核对参数。"
+      ],
+      [
+        "交付时该带走哪些文件",
+        "需要另一位工程师在博途中直接打开全局库时，可以交付 libraries 下对应版本的完整目录。除了 .al21 文件，System、Vci、XRef 等子目录也要一起保留。若对方只需要导入，交付对应版本的 .zal21 归档更简便。"
       ]
     ],
     "created": "2026-07-03T12:46:57Z",
@@ -1283,22 +1378,30 @@ const stories = {
     }
   },
   "TIA-Export-Fb2Xml": {
-    "headline": "博途程序块与 XML\n如何双向转换",
-    "lead": "一次交接可能只涉及几个程序块。这个 Windows 工具把工程选择、块导出和批量导入放进同一个窗口。",
+    "headline": "交接几个程序块，\n用 XML 分批导入博途",
+    "lead": "一条产线改了两个功能块，另一位工程师要把它们合到自己的工程里。TIA Export Fb2Xml 将选择工程、导出程序块和批量导入放进一个 Windows 窗口，让双方按这次修改的范围交接文件。",
     "stack": "PowerShell 5.1 · WinForms · TIA Openness",
-    "caption": "程序块导出为 XML 后，可按目标组重新导入。",
+    "caption": "程序块与 XML 的双向转换示意。导入时可以指定目标程序组。",
     "body": [
       [
-        "从选定的块开始",
-        "打开与本机博途版本匹配的工程后，可以选择 FB、FC 或 OB 导出。文件分别对应功能块、函数和组织块，便于按交付范围整理。"
+        "第一次使用，先检查环境",
+        "工具用 Windows PowerShell 5.1 和 WinForms 编写，通过 TIA Openness 访问工程。运行随包提供的 Setup-TiaOpennessPrereqs.cmd，可以检查本机环境和用户组。刚加入 Siemens TIA Openness 组的用户，需要注销并重新登录 Windows，让权限生效。"
       ],
       [
-        "导入时决定放在哪里",
-        "导入支持一次选择多个 XML 文件。可以指定程序块目录下的目标组，并分别决定是否覆盖同名块、导入完成后是否保存工程。"
+        "按交付范围选择程序块",
+        "启动 Launch-FbXmlTool.cmd，选择与本机博途版本匹配的工程文件，例如 V21 的 .ap21 文件。连接后，按本次修改范围选择功能块 FB、函数 FC 或组织块 OB。界面支持中文和英文，也可以手动切换。"
       ],
       [
-        "首次连接",
-        "工具使用 Windows PowerShell 5.1 和 TIA Openness。随包提供的检查程序可以核对安装情况和用户组成员身份。如果刚加入 Siemens TIA Openness 组，需要重新登录 Windows 使权限生效。"
+        "梯形图也能交接",
+        "工具通过 Openness 导出 XML，支持梯形图和功能块图。遇到导出失败时，先在博途中检查目标块能否编译通过。如果块本身存在一致性错误，先处理编译提示，再重新导出该块。"
+      ],
+      [
+        "导入前决定放在哪里",
+        "在接收方的工程里，一次选中多个 XML 文件，再指定「程序块」下的目标组。首次接收时可以先关闭同名覆盖，逐个核对冲突的块。覆盖同名块和导入后保存工程是两个独立选项，可以按交接要求分别决定。"
+      ],
+      [
+        "程序块之外，还要带什么",
+        "当前导入目标是程序块目录。如果 FB 的接口引用了自定义数据类型，接收方还需要核对工程中是否已有相应的 UDT。交接清单里写明块名、目标组和依赖类型，接收方就能按清单逐项检查。"
       ]
     ],
     "created": "2026-07-04T03:31:27Z",
@@ -1325,22 +1428,30 @@ const stories = {
     ]
   },
   "TIA-Portal-V21MCP": {
-    "headline": "让 MCP 连上正在使用的\n博途 V21 工程",
-    "lead": "桌面上同时开着几个博途窗口时，连接到哪一个工程，是后续所有查询的起点。这个分支优先寻找已经打开工程的实例。",
-    "stack": "C# · .NET Framework 4.8 · TIA Openness",
-    "caption": "MCP 服务在客户端与博途工程之间传递请求。",
+    "headline": "让 AI 助手读懂\n正在调试的博途工程",
+    "lead": "排查一段 PLC 程序时，常常得先找到工程、控制器、程序组和变量表。这个 MCP 服务把博途 V21 的工程结构开放给 AI 助手，自动化工程师可以带着具体问题，从当前打开的工程一路查到程序块。",
+    "stack": "C# · .NET Framework 4.8 · TIA Openness · MCP",
+    "caption": "MCP 客户端发送请求，服务端通过 TIA Openness 读取和编辑博途工程。",
     "body": [
       [
-        "沿用已有的工程会话",
-        "项目基于 heilingbrunner 的 tiaportal-mcp，沿用上游 MIT 许可。V21 分支调整了 Openness 依赖与实例选择顺序，打开另一个工程前也会保留当前工程。"
+        "先确认连上了哪个工程",
+        "假设电脑上同时开着两个博途窗口，一个停在起始页，另一个已经打开设备工程。V21 版本会优先连接已有工程的实例。可以先让助手列出工程树，核对工程名称和目标 PLC，再继续查找程序。"
       ],
       [
-        "从项目树查到变量表",
-        "客户端可以读取工程树、PLC 软件树和程序块层级。分支还加入了变量表查询，以及新建、更新和删除变量的接口。程序块支持 XML 导入导出，客户端也可以发起软件编译。"
+        "沿着工程树定位程序块",
+        "例如，接手输送线程序时，可以先问「这台 PLC 下有哪些程序组？」找到输送相关的组后，再列出其中的功能块和函数。需要逐行检查某个块时，可以把它导出为 XML，和交接时保存的文件对照。"
       ],
       [
-        "在本机检查连接",
-        "服务端依赖 .NET Framework 4.8、博途 V21 和对应的 Openness 权限。仓库包含命令行客户端 McpClientRunner，可用来单独调用工具，检查实例连接和工程读取结果。"
+        "从变量名查到变量表",
+        "看到一个陌生的 PLC 变量，可以先列出变量表，核对它的名称、地址和数据类型。服务也提供新建、修改和删除工程变量的接口。这些操作改变的是博途项目中的变量定义，在线运行值仍需在相应的监控界面查看。"
+      ],
+      [
+        "把修改带回博途验证",
+        "调整后的程序块可以通过 XML 导回目标工程，再由客户端发起 PLC 软件编译。交接时可以把所选工程、导出的文件和编译结果一起记录下来，方便下一位工程师检查这次修改涉及的范围。"
+      ],
+      [
+        "这个分支改了什么",
+        "项目基于 heilingbrunner 的 tiaportal-mcp 开发，沿用 MIT 许可。服务端使用 C# 和 .NET Framework 4.8，针对 V21 更新了 Openness 依赖、实例选择和变量表工具。仓库附带 McpClientRunner，配置客户端前可以用它单独验证连接和工程读取。"
       ]
     ],
     "created": "2026-07-11T13:47:02Z",
@@ -1367,22 +1478,30 @@ const stories = {
     ]
   },
   "Emotionball-Deskpet": {
-    "headline": "把 Codex 的工作状态\n放在桌面一角",
-    "lead": "任务还在处理，还是已经等着我回复？一个小球和一句气泡提示，就能让我在别的窗口里看到答案。",
+    "headline": "在桌面一角，\n看见 Codex 的工作进度",
+    "lead": "让 Codex 去查一段代码后，我常常会切到另一个窗口继续工作。过一会儿，最想知道的是它还在处理，还是已经等我回复。Emotionball 把任务名称和当前状态放进桌面小球旁的气泡里。",
     "stack": "C# · WebView2 · JavaScript · SVG",
-    "caption": "桌宠通过气泡和表情展示正在进行的任务。",
+    "caption": "小球停在当前窗口上方，气泡显示 Codex 正在处理的任务。",
     "body": [
       [
-        "小球有两种工作节奏",
-        "Codex 活跃时，气泡优先显示任务名称和处理、检索、等待等状态。空闲时，桌宠根据当前前台应用，在本机挑选对应的文案和动作。"
+        "把任务状态放在视线边缘",
+        "Codex 开始工作时，桌宠优先显示任务名称和思考、检索、处理、等待等状态。比如你正在写文档，看到气泡从处理变为等待，就知道该切回去看看了。点一下任务气泡，还能临时关闭这一次的提示。"
       ],
       [
-        "安静下来，也能随时唤醒",
-        "连续五秒没有输入，小球会眯起眼睛。再过三秒，气泡收起。移动鼠标就能唤醒它。按住左键滚动可以缩放，双击则切换窗口置顶。"
+        "空闲时，小球也会休息",
+        "Codex 空闲后，桌宠会根据当前应用切换短句和动作，眼睛则跟随鼠标移动的方向。连续五秒没有输入，小球会眯起眼睛。再过三秒，气泡收起。挪动鼠标，它就会醒来，按当前应用继续互动。"
       ],
       [
-        "把网页动画搬到 Windows",
-        "小球、表情和动画引擎来自 sam70361 的 emotion-ball。这个衍生版本加入透明桌面窗口、Codex 状态桥接和系统托盘，并提供安装包与便携包。"
+        "给小屏幕腾出空间",
+        "拖动小球可以换位置，按住鼠标左键滚动滚轮可以调整大小，双击切换置顶。右键菜单里有圆胖、三角和菱形三种外观。只想看任务进度时，保留 Codex 气泡，单独关闭应用气泡即可。"
+      ],
+      [
+        "从桌面窗口到动画",
+        "这个 Windows 版本基于 sam70361 的 emotion-ball 开发。C# 负责透明窗口、系统托盘和本地状态读取，WebView2 承载 JavaScript 与 SVG 动画。桌宠在本机判断当前应用，动画层接收任务标题和状态，聊天正文与命令输出留在本机记录中。"
+      ],
+      [
+        "安装与多屏使用",
+        "发布页提供安装包和便携压缩包。使用便携版时，先完整解压，再启动 Emotionball-Deskpet.exe。位置和设置会保留。拔掉外接显示器后如果找不到小球，双击系统托盘图标，就能把它带回当前可见的屏幕。"
       ]
     ],
     "created": "2026-08-20T05:56:21Z",
@@ -1412,26 +1531,30 @@ const stories = {
     ]
   },
   "WorkPack": {
-    "headline": "一份交付清单\n从草稿到签字",
-    "lead": "清单已经改到第三版，客户却想再看第一版。WorkPack 把每次保存的文件、经办人和下一步待办放回同一个项目里。",
-    "stack": "TypeScript · Vue · Git · Windows",
-    "caption": "WorkPack 工作台汇总待处理文件、下一步待办与近期项目进度。",
+    "headline": "交付清单改到第三版，\n客户又要第一版",
+    "lead": "项目经理要看还有几份资料没签字，主管要知道轮到谁复核，现场实施人员要找回客户确认过的那一稿。WorkPack 把这三个问题放在同一份文件的交付记录里。",
+    "stack": "Electron · Vue 3 · TypeScript · Git · Windows",
+    "caption": "工作台左侧列出待处理文件和下一步操作，右侧显示近期项目的资料进度。",
     "body": [
       [
-        "从模板开始，给每份文件安排下一步",
-        "在文件库中导入常用模板，新建项目事项时勾选所需文件。每份文件会生成一条“准备文件”待办，后面可以接上复核、签字与归档。工作台按项目汇总进度，待处理页也能按经办人分组。"
+        "从一张清单开始",
+        "以设备验收为例，交付时要准备设备清单、验收记录和签字页。先把常用原件导入文件库，再为这次验收新建事项，勾选需要的模板。WorkPack 会为每份文件生成一条「准备文件」待办，后面可以按实际流程接上复核、签字和归档。"
       ],
       [
-        "照常编辑，交付稿按版本保存",
-        "用本机的 Word、WPS 或 ONLYOFFICE 编辑草稿，保存并关闭文档，再点“保存到项目”。新版本会进入事项的产出文件列表，下次可以从这份文件继续修改。"
+        "现场填写，主管复核",
+        "现场同事点击「用模板编辑」，用电脑上的 Word、WPS 或 ONLYOFFICE 填写设备编号和验收结果。保存并关闭文档后，点「保存到项目」，这份清单就有了第一版。下一台设备仍然可以从干净的模板开始填写。"
       ],
       [
-        "客户要第一版时，有三种处理方式",
-        "如果只需要发给客户，导出第一版的副本即可，当前版本仍是第三版。若要从第一版接着改，可以用它新建草稿。若决定直接采用第一版，就把它恢复为第四版，前三次记录都能查到。"
+        "谁手上还有文件",
+        "项目经理按项目查看资料进度，能看出哪个项目还缺签字页。主管把待处理文件按经办人分组，就能找到负责复核清单的同事。交付后再找资料，可以在文件库里按客户、项目或事项筛选，从当前文件回到它的历史记录。"
       ],
       [
-        "文件和历史记录都留在本机",
-        "项目文件夹保存最新文档，项目内的 Git 仓库管理历史版本。备份时先退出 WorkPack，再一起复制工作空间数据、模板目录和完整项目文件夹，包括 .workpack 目录和项目标记文件。"
+        "客户要旧稿，先看用途",
+        "清单改到第三版，客户想核对最初的数量。只要发给他看，就导出第一版的副本，项目仍保留第三版。如果客户要按第一版重新调整数量，就从第一版新建草稿。若双方决定直接采用第一版，选择「恢复为新版本」，它就成了第四版，前三版仍可查阅。"
+      ],
+      [
+        "离线也能查版本",
+        "WorkPack 是用 Electron、Vue 3 和 TypeScript 开发的 Windows 桌面软件。安装包自带 Git，每个项目在本机保存自己的版本记录。现场断网时仍能保存和查看旧稿。转移整套档案时，先退出软件，再一起备份工作空间、模板和完整项目文件夹，包括隐藏的 .workpack 目录。"
       ]
     ],
     "created": "2026-09-24T05:54:57Z",
@@ -1462,43 +1585,6 @@ const stories = {
         "title": "新增许可证和设置窗口，优化附件与版本保护"
       }
     ]
-  },
-  "obsidian-codex-chat": {
-    "headline": "把 Codex 对话放进\nObsidian 侧边栏",
-    "lead": "读到笔记里一段没写完的内容，可以直接带着当前笔记提问。回复出现在编辑器旁边，方便一边核对原文，一边修改。",
-    "stack": "Obsidian · JavaScript · CSS · Codex CLI",
-    "caption": "Obsidian 桌面端的 Codex 侧边栏。",
-    "body": [
-      [
-        "先选要带入的内容",
-        "输入框底部的“当前笔记”开关会把整篇 Markdown 附到这次提问里。需要参考其他目录时，还可以添加文件夹。发送前可以检查当前模型、推理强度和上下文占用。"
-      ],
-      [
-        "接着之前的会话聊",
-        "历史按钮会列出当前笔记库对应的本机 Codex CLI 和编辑器会话。打开一条记录就能接着聊。插件读取文字消息，记录由 Codex 保存在本机，删除会话也会删除对应的本地记录。"
-      ],
-      [
-        "使用本机登录状态",
-        "插件适用于 Obsidian 桌面端。先在同一 Windows 用户下登录 Codex CLI，再启用插件。默认使用只读沙箱，开启 YOLO 会跳过审批和沙箱限制，允许直接改写文件和执行命令。"
-      ]
-    ],
-    "created": "2026-11-02T08:21:55Z",
-    "languages": {
-      "JavaScript": 36173,
-      "CSS": 22130
-    },
-    "commits": [
-      {
-        "sha": "eaf48cfba9bda95fdc3cdd118feab02cfe655df4",
-        "date": "2026-11-02T08:24:27Z",
-        "title": "在项目说明中加入界面截图"
-      },
-      {
-        "sha": "93d05eb278a534d288003a99922d827cb36770bb",
-        "date": "2026-11-02T08:21:42Z",
-        "title": "首次提交 Obsidian 侧边栏插件"
-      }
-    ]
   }
 };
 
@@ -1520,7 +1606,6 @@ const sections={
   ],
   works:[
     ['Emotionball 桌面宠物','给经常在多个窗口间切换的 Codex 用户做的 Windows 桌宠。它基于 emotion-ball 开发，用 C# 和 WebView2 把小球放在桌面上。你在别的窗口工作时，气泡会显示 Codex 正在处理的任务，提醒你什么时候需要回复。空闲时，小球会根据当前应用切换表情，双击还能切换置顶状态。','Emotionball-Deskpet','previews/deskpet.png'],
-    ['Codex Sidebar Chat','这是一款用 JavaScript 开发的 Obsidian 桌面插件，把本机的 Codex CLI 接到笔记侧边栏。写技术文档时，打开「当前笔记」开关，就能带着整篇笔记提问，边看回答边修改原文。想继续上次的讨论，也可以从历史记录里打开同一笔记库下的命令行或编辑器会话。','obsidian-codex-chat','previews/codex.jpg'],
     ['Wiki2Markdown','为用 Obsidian 整理资料的人开发的维基百科词条导出工具，用 Python 和 Tkinter 编写。输入词条名或网址，工具会去掉导航和编辑按钮，把正文保存为 Markdown，配图下载到本地。断网后仍能读图文，联网时可以沿着脚注和参考文献链接回到原始资料。也支持从命令行调用。','Wiki2Markdown','previews/wiki.png'],
     ['Vyen Web','我用原生 HTML、CSS 和 JavaScript 搭建了这个个人网站，托管在 GitHub Pages。想了解我做过哪些自动化项目、开发过哪些桌面工具，可以从列表进入详情，查看使用场景、技术栈和最近提交。网站把手绘头像、交互动效和文章内容打包进首页，网络较慢时，预览图还没加载完也能先读正文。','VyenWeb']
   ],
@@ -1883,7 +1968,9 @@ function routeStory(){
   findInReader('.reader-tools').append(theme);
   findInReader('.back').href='#'+page;
   findInReader('#return-label').textContent='返回'+category;
-  findInReader('.source').href=github+repo;
+  const source=findInReader('.source');
+  source.href=github+repo;
+  source.setAttribute('aria-label','在 GitHub 打开 '+title+' 仓库（新标签页）');
   findInReader('.history').href=github+repo+'/commits/main/';
   findInReader('.readme').href=github+repo+'#readme';
   findInReader('.folio strong').textContent=category;

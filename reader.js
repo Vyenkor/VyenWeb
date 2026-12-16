@@ -116,7 +116,9 @@ function routeStory(){
   findInReader('.reader-tools').append(theme);
   findInReader('.back').href='#'+page;
   findInReader('#return-label').textContent='返回'+category;
-  findInReader('.source').href=github+repo;
+  const source=findInReader('.source');
+  source.href=github+repo;
+  source.setAttribute('aria-label','在 GitHub 打开 '+title+' 仓库（新标签页）');
   findInReader('.history').href=github+repo+'/commits/main/';
   findInReader('.readme').href=github+repo+'#readme';
   findInReader('.folio strong').textContent=category;

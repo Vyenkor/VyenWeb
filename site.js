@@ -14,7 +14,6 @@ const sections={
   ],
   works:[
     ['Emotionball 桌面宠物','给经常在多个窗口间切换的 Codex 用户做的 Windows 桌宠。它基于 emotion-ball 开发，用 C# 和 WebView2 把小球放在桌面上。你在别的窗口工作时，气泡会显示 Codex 正在处理的任务，提醒你什么时候需要回复。空闲时，小球会根据当前应用切换表情，双击还能切换置顶状态。','Emotionball-Deskpet','previews/deskpet.png'],
-    ['Codex Sidebar Chat','这是一款用 JavaScript 开发的 Obsidian 桌面插件，把本机的 Codex CLI 接到笔记侧边栏。写技术文档时，打开「当前笔记」开关，就能带着整篇笔记提问，边看回答边修改原文。想继续上次的讨论，也可以从历史记录里打开同一笔记库下的命令行或编辑器会话。','obsidian-codex-chat','previews/codex.jpg'],
     ['Wiki2Markdown','为用 Obsidian 整理资料的人开发的维基百科词条导出工具，用 Python 和 Tkinter 编写。输入词条名或网址，工具会去掉导航和编辑按钮，把正文保存为 Markdown，配图下载到本地。断网后仍能读图文，联网时可以沿着脚注和参考文献链接回到原始资料。也支持从命令行调用。','Wiki2Markdown','previews/wiki.png'],
     ['Vyen Web','我用原生 HTML、CSS 和 JavaScript 搭建了这个个人网站，托管在 GitHub Pages。想了解我做过哪些自动化项目、开发过哪些桌面工具，可以从列表进入详情，查看使用场景、技术栈和最近提交。网站把手绘头像、交互动效和文章内容打包进首页，网络较慢时，预览图还没加载完也能先读正文。','VyenWeb']
   ],
