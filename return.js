@@ -10,7 +10,7 @@ function addReturnFlight(scroller, host, focusTarget) {
     <path class="flight-limit" d="M21 13Q31 11 43 12"/>
     <path class="flight-trail" d="M27 42l-2 6m7-9-1 13m6-10 1 5"/>
     <g class="flight-fold">
-      <path fill="#ffdf69" d="M16 41Q23 29 33 17L48 41 32 35Z"/>
+      <path fill="#91bbef" d="M16 41Q23 29 33 17L48 41 32 35Z"/>
       <path fill="var(--card)" d="M33 17L30 36 16 41Q23 29 33 17Z"/>
       <path fill="currentColor" d="M30 36L33 17 35 36 31 41Z"/>
     </g>

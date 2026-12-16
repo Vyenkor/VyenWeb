@@ -48,10 +48,10 @@ const repositorySketches={
     <path class="solid" d="M29 49 171 45l8 9-2 24-149 2Z"/>
     <g transform="rotate(-2 100 60)">
       <path class="paper" d="M47 26h56v72H46ZM104 26h28v72h-28ZM133 26h28v72h-28Z"/>
-      <path class="yellow" d="M47 38h114v9H47Z"/>
+      <path class="illustration-accent" d="M47 38h114v9H47Z"/>
       <path d="M53 32h42m15 0h16m13 0h16M48 84h112M55 90h38m18 0h14m15 0h14"/>
       <path class="solid" d="M55 54h38v22H55Z"/>
-      <path class="signal" stroke="#ffdb55" d="M60 66h6v-7h8v11h8v-6h6"/>
+      <path class="signal" stroke="#91bbef" d="M60 66h6v-7h8v11h8v-6h6"/>
       <path stroke-dasharray="1 7" d="M113 55v25m10-25v25m19-25v25m10-25v25"/>
     </g>
     <path d="m36 27-8-5m16-5-4-9m129 82 8 4m-10 3 3 7"/> `,
@@ -64,14 +64,14 @@ const repositorySketches={
     </g>
     <path d="M25 28h22m-21 9h9m126 48h20m-20 9h8M30 89h10m-5-5v10m130-61h10"/>
     <circle class="solid" cx="107" cy="64" r="31"/>
-    <circle class="yellow" cx="103" cy="60" r="31"/>
+    <circle class="illustration-accent" cx="103" cy="60" r="31"/>
     <path stroke="#202020" d="M95 47 83 59l12 11m16-22 12 11-12 12m-4-28-8 32"/>
     <path d="M80 21l-5-8m15 5-1-9m44 87 7 7m-18-3 2 9"/> `,
   'TIA-Export-Fb2Xml':`
     <g transform="rotate(-7 75 61)">
       <path class="solid" d="M50 22h49v79H50Z"/>
       <path class="paper" d="M42 18h50v78H42Z"/>
-      <path class="yellow" d="M42 31h50v10H42Z"/>
+      <path class="illustration-accent" d="M42 31h50v10H42Z"/>
       <path d="M51 53h29M51 64h18m-18 9h23"/>
     </g>
     <g transform="rotate(5 143 60)">
@@ -79,7 +79,7 @@ const repositorySketches={
       <path d="M154 20v16h15m-36 16-9 9 9 8m21-17 9 9-9 8m-7-23-8 30"/>
     </g>
     <g class="transfer">
-      <path class="yellow" d="M78 48h24V36l24 20-24 19V63H78Z"/>
+      <path class="illustration-accent" d="M78 48h24V36l24 20-24 19V63H78Z"/>
       <path d="M112 83H82l9-8m-9 8 9 7"/>
     </g>`,
   'VyenWeb':`
@@ -87,9 +87,9 @@ const repositorySketches={
       <rect class="solid" x="43" y="23" width="131" height="80" rx="9"/>
       <rect class="paper" x="37" y="18" width="131" height="80" rx="9"/>
       <path d="M38 36h129m-119-9h1m8 0h1m8 0h1"/>
-      <path stroke="#ffdc55" stroke-width="9" d="m66 76 76-7"/>
+      <path stroke="#91bbef" stroke-width="9" d="m66 76 76-7"/>
       <g transform="translate(54 41) scale(.29)"><use class="autograph" href="#vyen-ink" stroke-width="12"/></g>
-      <path class="yellow" d="m145 78 28 13-12 3 7 13-8 4-6-14-8 9Z"/>
+      <path class="illustration-accent" d="m145 78 28 13-12 3 7 13-8 4-6-14-8 9Z"/>
     </g>
     <path d="m24 28-10-4m16-5-8-10m156 26 10-7m-7 18 12-2"/>`
 };

@@ -9,10 +9,10 @@
   body { margin:0 }
   #boot {
     position:fixed; inset:0; z-index:100; display:grid; place-items:center;
-    background:#f8f7f3; color:#191918;
+    background:#f8f9fb; color:#1b2029;
     transition:opacity .25s;
   }
-  body.dark #boot { background:#191918; color:#fffefa }
+  body.dark #boot { background:#1b2029; color:#f5f8fc }
   .booting > :is(#welcome,main,#reader) { visibility:hidden; pointer-events:none }
   .booting :is(#welcome,main,#reader) * { animation:none!important }
   #boot svg { width:clamp(132px,17vmin,180px); height:auto; stroke-width:2.6 }
@@ -52,12 +52,12 @@
   <svg viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
     <g class="orbit">
       <path class="comet" d="M126 53C148 87 124 136 80 133C18 130 8 43 64 29"/>
-      <path fill="#ffdc52" d="M64 10Q89 17 111 30L64 47 73 30Z"/>
-      <path fill="#fffefa" d="M64 10Q89 17 111 30L73 26Z"/>
-      <path fill="#191918" stroke="#191918" d="M73 26L100 29 74 32 68 38Z"/>
+      <path fill="#91bbef" d="M64 10Q89 17 111 30L64 47 73 30Z"/>
+      <path fill="#f5f8fc" d="M64 10Q89 17 111 30L73 26Z"/>
+      <path fill="#1b2029" stroke="#1b2029" d="M73 26L100 29 74 32 68 38Z"/>
       <path d="M49 19l7 2M42 29l15-1"/>
     </g>
-    <path class="glint" fill="#ffdc52" d="M81 51Q84 76 106 79Q84 83 79 107Q76 85 54 80Q77 75 81 51Z"/>
+    <path class="glint" fill="#91bbef" d="M81 51Q84 76 106 79Q84 83 79 107Q76 85 54 80Q77 75 81 51Z"/>
     <path class="dust" d="M48 57l6 5m-12 6 7 1m59 26 6 5m-14 1 1 7"/>
   </svg>
 </div>
@@ -110,7 +110,7 @@
     document.body.append(notice);
     notice.innerHTML=`<svg class="notice-pencil" aria-hidden="true" viewBox="0 0 40 40">
       <g>
-        <path fill="#ffdb52" d="M7 25 25 5Q28 2 33 7Q36 10 33 13L15 31Z"/>
+        <path fill="#91bbef" d="M7 25 25 5Q28 2 33 7Q36 10 33 13L15 31Z"/>
         <path fill="var(--paper)" d="M7 25 4 35 15 31 13 27 10 28Z"/>
         <path fill="currentColor" d="M4 35 6 30 9 33Z"/>
         <path d="M22 9 30 16M10 27 25 12"/>
@@ -152,7 +152,7 @@
       <path fill="var(--card)" d="M30 53q2 70 40 64 36 1 38-64Z"/>
       <ellipse cx="69" cy="53" rx="39" ry="10" fill="var(--card)"/>
       <path fill="currentColor" d="M37 58q25-13 64 0-30 10-64 0Z"/>
-      <path fill="#ffdc52" d="M59 82q2-13 12-4 10-11 12 1 0 6-13 16Z"/>
+      <path fill="#91bbef" d="M59 82q2-13 12-4 10-11 12 1 0 6-13 16Z"/>
       <path class="steam" d="M57 36c-16-10 10-16-2-27m20 25c-12-9 10-12 2-23m12 24q-4-6 3-12"/>
     </svg>
     <svg class="plane" viewBox="0 0 245 190">

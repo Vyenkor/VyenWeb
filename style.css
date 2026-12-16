@@ -1,6 +1,6 @@
 * { box-sizing:border-box }
-:root { --paper:#f8f7f3; --card:white; --ink:#191918; --muted:#575651; --line:#e4e2db; --accent:#ffe178; --dots:#deddd7 }
-body.dark { --paper:#191918; --card:#272725; --ink:#fffefa; --muted:#d1cfc8; --line:#41413e; --accent:#94721a; --dots:#373734; color-scheme:dark }
+:root { --paper:#f8f9fb; --card:white; --ink:#1b2029; --muted:#515e70; --line:#dfe5ed; --accent:#bad7fa; --dots:#d9dfe8 }
+body.dark { --paper:#1b2029; --card:#252c38; --ink:#f5f8fc; --muted:#c4cddc; --line:#3c4859; --accent:#345884; --dots:#364051; color-scheme:dark }
 body { margin:0; color:var(--ink); background:radial-gradient(var(--dots) .8px,transparent 1px) center top/20px 20px var(--paper); font:16px/1.65 "PingFang SC","PingFang TC",system-ui,sans-serif }
 main,footer,#content { width:min(1680px,85.5vw); margin:auto }
 .actions,button,nav,.profile-body { display:flex;align-items:center }
@@ -68,7 +68,7 @@ svg.wordmark { display:block; width:77px; height:auto; stroke-width:11; transfor
 .identity img { display:block; width:190px; margin:-2px -14px -11px; transition:transform .35s }
 .identity:hover img { transform:rotate(7deg) }
 .dark :is(.compact-brand img,.identity img,.drawing,.flight) { filter:invert(1) }
-.flight { width:min(22%,240px); height:auto; position:absolute; bottom:24px; right:5%; color:#191918 }
+.flight { width:min(22%,240px); height:auto; position:absolute; bottom:24px; right:5%; color:#1b2029 }
 .flight g { animation:float 5s ease-in-out infinite }
 @keyframes float { 50% {transform:translate(-5px,6px)} }
 .intro { position:relative }
@@ -214,13 +214,13 @@ h2 { margin:0; font-size:21px; line-height:1.4 }
 }
 .preview img[src$="workpack.png"] { object-position:top }
 .preview img[src$="deskpet.png"] { object-position:50% 22% }
-svg.drawing { width:100%; height:158px; padding-top:19px; color:#151514; stroke-width:3.3 }
+svg.drawing { width:100%; height:158px; padding-top:19px; color:#171c24; stroke-width:3.3 }
 svg.repo-art { width:94%; height:94%; min-height:0; stroke-width:3; color:var(--ink) }
 .repo-art .paper { fill:var(--card) }
 .repo-art .solid { fill:currentColor }
-.repo-art .yellow { fill:#ffdc55; color:#202020 }
+.repo-art .illustration-accent { fill:#91bbef; color:#202020 }
 .dark .repo-art .solid { fill:#111 }
-.dark .repo-art .yellow { stroke:#ecebe7 }
+.dark .repo-art .illustration-accent { stroke:#e7edf6 }
 .card:is(:hover,:focus-visible) .signal { animation:pulse-line .9s ease both }
 .card:is(:hover,:focus-visible) .link-wire { animation:transmit .85s linear infinite }
 .card:is(:hover,:focus-visible) .transfer { animation:exchange .95s ease-in-out infinite }
@@ -231,7 +231,7 @@ svg.repo-art { width:94%; height:94%; min-height:0; stroke-width:3; color:var(--
 @keyframes sign { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
 .preview .drawing { width:74%; height:auto; padding:0 }
 .preview > * { transition:transform .38s ease }
-.card:is(:hover,:focus-visible) .preview { border-color:#ceaf65 }
+.card:is(:hover,:focus-visible) .preview { border-color:#81a4d2 }
 .card:is(:hover,:focus-visible) .preview > * { transform:scale(1.045) }
 body:has(main:not([hidden])) { overflow:hidden }
 main:not([hidden]) {
@@ -344,7 +344,7 @@ article a { color:var(--ink); text-decoration:underline }
 .font-notice strong svg {
   position:absolute;
   width:106%; height:.7em; left:-3%; top:83%;
-  stroke:#e6b82e; stroke-width:3;
+  stroke:#5789c7; stroke-width:3;
   stroke-dasharray:1;
   animation:notice-stroke .6s .28s ease-in-out both;
 }

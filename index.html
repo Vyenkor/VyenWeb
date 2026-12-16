@@ -9,10 +9,10 @@
   body { margin:0 }
   #boot {
     position:fixed; inset:0; z-index:100; display:grid; place-items:center;
-    background:#f8f7f3; color:#191918;
+    background:#f8f9fb; color:#1b2029;
     transition:opacity .25s;
   }
-  body.dark #boot { background:#191918; color:#fffefa }
+  body.dark #boot { background:#1b2029; color:#f5f8fc }
   .booting > :is(#welcome,main,#reader) { visibility:hidden; pointer-events:none }
   .booting :is(#welcome,main,#reader) * { animation:none!important }
   #boot svg { width:clamp(132px,17vmin,180px); height:auto; stroke-width:2.6 }
@@ -52,12 +52,12 @@
   <svg viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
     <g class="orbit">
       <path class="comet" d="M126 53C148 87 124 136 80 133C18 130 8 43 64 29"/>
-      <path fill="#ffdc52" d="M64 10Q89 17 111 30L64 47 73 30Z"/>
-      <path fill="#fffefa" d="M64 10Q89 17 111 30L73 26Z"/>
-      <path fill="#191918" stroke="#191918" d="M73 26L100 29 74 32 68 38Z"/>
+      <path fill="#91bbef" d="M64 10Q89 17 111 30L64 47 73 30Z"/>
+      <path fill="#f5f8fc" d="M64 10Q89 17 111 30L73 26Z"/>
+      <path fill="#1b2029" stroke="#1b2029" d="M73 26L100 29 74 32 68 38Z"/>
       <path d="M49 19l7 2M42 29l15-1"/>
     </g>
-    <path class="glint" fill="#ffdc52" d="M81 51Q84 76 106 79Q84 83 79 107Q76 85 54 80Q77 75 81 51Z"/>
+    <path class="glint" fill="#91bbef" d="M81 51Q84 76 106 79Q84 83 79 107Q76 85 54 80Q77 75 81 51Z"/>
     <path class="dust" d="M48 57l6 5m-12 6 7 1m59 26 6 5m-14 1 1 7"/>
   </svg>
 </div>
@@ -110,7 +110,7 @@
     document.body.append(notice);
     notice.innerHTML=`<svg class="notice-pencil" aria-hidden="true" viewBox="0 0 40 40">
       <g>
-        <path fill="#ffdb52" d="M7 25 25 5Q28 2 33 7Q36 10 33 13L15 31Z"/>
+        <path fill="#91bbef" d="M7 25 25 5Q28 2 33 7Q36 10 33 13L15 31Z"/>
         <path fill="var(--paper)" d="M7 25 4 35 15 31 13 27 10 28Z"/>
         <path fill="currentColor" d="M4 35 6 30 9 33Z"/>
         <path d="M22 9 30 16M10 27 25 12"/>
@@ -143,8 +143,8 @@
 </script>
 <style data-source="style.css">
 * { box-sizing:border-box }
-:root { --paper:#f8f7f3; --card:white; --ink:#191918; --muted:#575651; --line:#e4e2db; --accent:#ffe178; --dots:#deddd7 }
-body.dark { --paper:#191918; --card:#272725; --ink:#fffefa; --muted:#d1cfc8; --line:#41413e; --accent:#94721a; --dots:#373734; color-scheme:dark }
+:root { --paper:#f8f9fb; --card:white; --ink:#1b2029; --muted:#515e70; --line:#dfe5ed; --accent:#bad7fa; --dots:#d9dfe8 }
+body.dark { --paper:#1b2029; --card:#252c38; --ink:#f5f8fc; --muted:#c4cddc; --line:#3c4859; --accent:#345884; --dots:#364051; color-scheme:dark }
 body { margin:0; color:var(--ink); background:radial-gradient(var(--dots) .8px,transparent 1px) center top/20px 20px var(--paper); font:16px/1.65 "PingFang SC","PingFang TC",system-ui,sans-serif }
 main,footer,#content { width:min(1680px,85.5vw); margin:auto }
 .actions,button,nav,.profile-body { display:flex;align-items:center }
@@ -212,7 +212,7 @@ svg.wordmark { display:block; width:77px; height:auto; stroke-width:11; transfor
 .identity img { display:block; width:190px; margin:-2px -14px -11px; transition:transform .35s }
 .identity:hover img { transform:rotate(7deg) }
 .dark :is(.compact-brand img,.identity img,.drawing,.flight) { filter:invert(1) }
-.flight { width:min(22%,240px); height:auto; position:absolute; bottom:24px; right:5%; color:#191918 }
+.flight { width:min(22%,240px); height:auto; position:absolute; bottom:24px; right:5%; color:#1b2029 }
 .flight g { animation:float 5s ease-in-out infinite }
 @keyframes float { 50% {transform:translate(-5px,6px)} }
 .intro { position:relative }
@@ -358,13 +358,13 @@ h2 { margin:0; font-size:21px; line-height:1.4 }
 }
 .preview img[src$="workpack.png"] { object-position:top }
 .preview img[src$="deskpet.png"] { object-position:50% 22% }
-svg.drawing { width:100%; height:158px; padding-top:19px; color:#151514; stroke-width:3.3 }
+svg.drawing { width:100%; height:158px; padding-top:19px; color:#171c24; stroke-width:3.3 }
 svg.repo-art { width:94%; height:94%; min-height:0; stroke-width:3; color:var(--ink) }
 .repo-art .paper { fill:var(--card) }
 .repo-art .solid { fill:currentColor }
-.repo-art .yellow { fill:#ffdc55; color:#202020 }
+.repo-art .illustration-accent { fill:#91bbef; color:#202020 }
 .dark .repo-art .solid { fill:#111 }
-.dark .repo-art .yellow { stroke:#ecebe7 }
+.dark .repo-art .illustration-accent { stroke:#e7edf6 }
 .card:is(:hover,:focus-visible) .signal { animation:pulse-line .9s ease both }
 .card:is(:hover,:focus-visible) .link-wire { animation:transmit .85s linear infinite }
 .card:is(:hover,:focus-visible) .transfer { animation:exchange .95s ease-in-out infinite }
@@ -375,7 +375,7 @@ svg.repo-art { width:94%; height:94%; min-height:0; stroke-width:3; color:var(--
 @keyframes sign { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
 .preview .drawing { width:74%; height:auto; padding:0 }
 .preview > * { transition:transform .38s ease }
-.card:is(:hover,:focus-visible) .preview { border-color:#ceaf65 }
+.card:is(:hover,:focus-visible) .preview { border-color:#81a4d2 }
 .card:is(:hover,:focus-visible) .preview > * { transform:scale(1.045) }
 body:has(main:not([hidden])) { overflow:hidden }
 main:not([hidden]) {
@@ -488,7 +488,7 @@ article a { color:var(--ink); text-decoration:underline }
 .font-notice strong svg {
   position:absolute;
   width:106%; height:.7em; left:-3%; top:83%;
-  stroke:#e6b82e; stroke-width:3;
+  stroke:#5789c7; stroke-width:3;
   stroke-dasharray:1;
   animation:notice-stroke .6s .28s ease-in-out both;
 }
@@ -545,7 +545,7 @@ article a { color:var(--ink); text-decoration:underline }
   content:"";
   position:absolute;
   inset:18% 13% 14%;
-  background:#ffdf61;
+  background:#b5d3f7;
   border-radius:55% 43% 60% 45%;
   transform:rotate(-13deg);
   animation:breathe 5s ease-in-out infinite alternate;
@@ -558,8 +558,8 @@ article a { color:var(--ink); text-decoration:underline }
 }
 svg.signature { width:95%; height:auto; margin:-9% 0 8%; transform:rotate(-5deg) }
 .signature :is(path,use) { stroke-dasharray:1; animation:draw 1.25s .32s ease-in-out both }
-.signature .marker { stroke:#ffda48; stroke-width:20; animation-duration:.55s; animation-delay:.18s }
-.dark .marker { stroke:#997402 }
+.signature .marker { stroke:#91bbef; stroke-width:20; animation-duration:.55s; animation-delay:.18s }
+.dark .marker { stroke:#345884 }
 .signature .pen { stroke-width:10 }
 #enter {
   padding:12px 28px;
@@ -571,12 +571,12 @@ svg.signature { width:95%; height:auto; margin:-9% 0 8%; transform:rotate(-5deg)
   font-weight:650;
   letter-spacing:2px;
   gap:16px;
-  box-shadow:4px 5px #ffda48;
+  box-shadow:4px 5px #91bbef;
   animation:arrive .55s .55s cubic-bezier(.23,1.55,.45,1) backwards;
   transition:transform .2s,box-shadow .2s;
 }
 #enter svg { width:28px; animation:nudge 1.6s ease-in-out infinite }
-#enter:hover { transform:translateY(-4px); box-shadow:5px 9px #ffda48 }
+#enter:hover { transform:translateY(-4px); box-shadow:5px 9px #91bbef }
 #enter:active { transform:translate(3px,4px); box-shadow:none }
 .sketches { position:absolute; inset:0; z-index:-1; pointer-events:none; transition:transform .45s ease-out }
 .sketches > * { position:absolute; animation:arrive .75s .15s backwards, drift 6s ease-in-out infinite alternate }
@@ -590,8 +590,8 @@ svg.signature { width:95%; height:auto; margin:-9% 0 8%; transform:rotate(-5deg)
 .laptop svg.drawing { padding:0; height:auto }
 .sketches .code { width:min(9vw,125px); left:18%; top:19%; rotate:-13deg; stroke-width:7 }
 .spark { width:var(--size); animation:twinkle 2.8s var(--offset) ease-in-out infinite alternate }
-.spark path { fill:#ffdb4a; stroke:#191918; stroke-width:2 }
-.dark .spark path { stroke:#ffdb4a }
+.spark path { fill:#91bbef; stroke:#1b2029; stroke-width:2 }
+.dark .spark path { stroke:#91bbef }
 #welcome.leaving { pointer-events:none }
 .leaving .splash-center { animation:zoom .55s ease-in both }
 .leaving .sketches { animation:zoom .38s ease-in both }
@@ -600,7 +600,7 @@ svg.signature { width:95%; height:auto; margin:-9% 0 8%; transform:rotate(-5deg)
   inset:0;
   z-index:10;
   pointer-events:none;
-  background:#ffda48;
+  background:#91bbef;
 }
 main:focus { outline:none }
 main.revealed .hero { animation:drop .65s cubic-bezier(.25,1.2,.48,1) both }
@@ -676,14 +676,14 @@ main.revealed nav,.card.opening { animation:rise .6s .15s backwards }
   inset:auto 0 3px;
   height:3px;
   border-radius:60% 35% 55% 30%;
-  background:#e6b82e;
+  background:#5789c7;
   transform:scaleX(0);
   transform-origin:left;
   transition:transform .26s ease-out;
 }
 .back:is(:hover,:focus-visible,:active) { transform:translateX(-3px) }
 .back:is(:hover,:focus-visible,:active)::after { transform:scaleX(1) }
-.progress { position:absolute; inset:auto 0 -1px; height:3px; background:#e6b82e; transform-origin:left }
+.progress { position:absolute; inset:auto 0 -1px; height:3px; background:#5789c7; transform-origin:left }
 .spread {
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(285px,28%);
@@ -718,14 +718,14 @@ main.revealed nav,.card.opening { animation:rise .6s .15s backwards }
 figcaption { margin-top:10px }
 .copy h2 { font-size:25px; margin:38px 0 10px }
 .readme,.history { display:inline-block; font-weight:600; font-size:15px; margin-top:24px; text-underline-offset:5px }
-#reader a:not(.next-story,.back,.source):hover { text-decoration:underline; text-decoration-color:#d7a51c; text-underline-offset:5px }
+#reader a:not(.next-story,.back,.source):hover { text-decoration:underline; text-decoration-color:#5789c7; text-underline-offset:5px }
 #reader aside { border-top:3px solid var(--ink) }
 #reader aside h2 { margin:16px 0 20px; font-size:20px }
 #changes ol { list-style:none; padding:0; margin:0 }
 #changes li { position:relative; padding:0 0 20px 20px; border-left:1px solid var(--rule) }
 #changes li:last-child { border:none; padding-bottom:0 }
 #changes li:before { content:""; position:absolute; top:7px; left:-5px; width:8px; height:8px; border:1px solid var(--ink); background:var(--paper); border-radius:50% }
-#changes li:first-child:before { background:#ffda48 }
+#changes li:first-child:before { background:#91bbef }
 #changes time,#changes code { font-size:13px; color:var(--muted) }
 #changes code { margin-left:12px }
 #changes p { margin:4px 0 0; line-height:1.6; font-size:15px; overflow-wrap:anywhere }
@@ -813,7 +813,7 @@ figcaption { margin-top:10px }
   border:1px solid var(--line);
   background:var(--card);
   color:var(--ink);
-  box-shadow:0 3px 12px #23160014;
+  box-shadow:0 3px 12px #16294014;
   font-size:13px;
   line-height:1.35;
   font-weight:650;
@@ -828,7 +828,7 @@ figcaption { margin-top:10px }
   border-radius:38% 12% 45% 18%;
   transform:rotate(-3deg); transition:transform .22s;
 }
-#reader .source:is(:hover,:focus-visible) { transform:translateY(-2px); border-color:#e6b82e }
+#reader .source:is(:hover,:focus-visible) { transform:translateY(-2px); border-color:#5789c7 }
 .source:is(:hover,:focus-visible) svg { transform:rotate(-9deg) }
 .source:is(:hover,:focus-visible) span::before { transform:rotate(-2deg) scaleY(1.6) }
 #reader .source:active { transform:scale(.95) }
@@ -881,12 +881,12 @@ figcaption { margin-top:10px }
   opacity:1;
   transform:none;
 }
-.return-flight:focus-visible { outline:3px solid #dfa915; outline-offset:4px }
+.return-flight:focus-visible { outline:3px solid #5789c7; outline-offset:4px }
 .return-flight svg {
   width:100%; height:100%; overflow:visible;
-  filter:drop-shadow(0 3px 7px #23160018);
+  filter:drop-shadow(0 3px 7px #16294018);
 }
-.return-flight .flight-meter { stroke:#e9b92d; stroke-width:3; stroke-dasharray:1 }
+.return-flight .flight-meter { stroke:#5789c7; stroke-width:3; stroke-dasharray:1 }
 .return-flight .flight-limit { stroke-width:2.6 }
 .flight-fold { transform-origin:32px 32px; transition:transform .26s }
 .flight-trail { stroke-dasharray:4 4; opacity:.65 }
@@ -906,7 +906,7 @@ figcaption { margin-top:10px }
   100% { transform:translateY(-76px) scale(.58); opacity:0 }
 }
 @keyframes return-flash {
-  30% { transform:translateX(-9px) scaleX(1.28); stroke:#ebb92d }
+  30% { transform:translateX(-9px) scaleX(1.28); stroke:#5789c7 }
   100% { opacity:0 }
 }
 :is(dialog,#profile) > .return-flight {
@@ -932,7 +932,7 @@ figcaption { margin-top:10px }
       <path fill="var(--card)" d="M30 53q2 70 40 64 36 1 38-64Z"/>
       <ellipse cx="69" cy="53" rx="39" ry="10" fill="var(--card)"/>
       <path fill="currentColor" d="M37 58q25-13 64 0-30 10-64 0Z"/>
-      <path fill="#ffdc52" d="M59 82q2-13 12-4 10-11 12 1 0 6-13 16Z"/>
+      <path fill="#91bbef" d="M59 82q2-13 12-4 10-11 12 1 0 6-13 16Z"/>
       <path class="steam" d="M57 36c-16-10 10-16-2-27m20 25c-12-9 10-12 2-23m12 24q-4-6 3-12"/>
     </svg>
     <svg class="plane" viewBox="0 0 245 190">
@@ -1106,10 +1106,10 @@ const repositorySketches={
     <path class="solid" d="M29 49 171 45l8 9-2 24-149 2Z"/>
     <g transform="rotate(-2 100 60)">
       <path class="paper" d="M47 26h56v72H46ZM104 26h28v72h-28ZM133 26h28v72h-28Z"/>
-      <path class="yellow" d="M47 38h114v9H47Z"/>
+      <path class="illustration-accent" d="M47 38h114v9H47Z"/>
       <path d="M53 32h42m15 0h16m13 0h16M48 84h112M55 90h38m18 0h14m15 0h14"/>
       <path class="solid" d="M55 54h38v22H55Z"/>
-      <path class="signal" stroke="#ffdb55" d="M60 66h6v-7h8v11h8v-6h6"/>
+      <path class="signal" stroke="#91bbef" d="M60 66h6v-7h8v11h8v-6h6"/>
       <path stroke-dasharray="1 7" d="M113 55v25m10-25v25m19-25v25m10-25v25"/>
     </g>
     <path d="m36 27-8-5m16-5-4-9m129 82 8 4m-10 3 3 7"/> `,
@@ -1122,14 +1122,14 @@ const repositorySketches={
     </g>
     <path d="M25 28h22m-21 9h9m126 48h20m-20 9h8M30 89h10m-5-5v10m130-61h10"/>
     <circle class="solid" cx="107" cy="64" r="31"/>
-    <circle class="yellow" cx="103" cy="60" r="31"/>
+    <circle class="illustration-accent" cx="103" cy="60" r="31"/>
     <path stroke="#202020" d="M95 47 83 59l12 11m16-22 12 11-12 12m-4-28-8 32"/>
     <path d="M80 21l-5-8m15 5-1-9m44 87 7 7m-18-3 2 9"/> `,
   'TIA-Export-Fb2Xml':`
     <g transform="rotate(-7 75 61)">
       <path class="solid" d="M50 22h49v79H50Z"/>
       <path class="paper" d="M42 18h50v78H42Z"/>
-      <path class="yellow" d="M42 31h50v10H42Z"/>
+      <path class="illustration-accent" d="M42 31h50v10H42Z"/>
       <path d="M51 53h29M51 64h18m-18 9h23"/>
     </g>
     <g transform="rotate(5 143 60)">
@@ -1137,7 +1137,7 @@ const repositorySketches={
       <path d="M154 20v16h15m-36 16-9 9 9 8m21-17 9 9-9 8m-7-23-8 30"/>
     </g>
     <g class="transfer">
-      <path class="yellow" d="M78 48h24V36l24 20-24 19V63H78Z"/>
+      <path class="illustration-accent" d="M78 48h24V36l24 20-24 19V63H78Z"/>
       <path d="M112 83H82l9-8m-9 8 9 7"/>
     </g>`,
   'VyenWeb':`
@@ -1145,9 +1145,9 @@ const repositorySketches={
       <rect class="solid" x="43" y="23" width="131" height="80" rx="9"/>
       <rect class="paper" x="37" y="18" width="131" height="80" rx="9"/>
       <path d="M38 36h129m-119-9h1m8 0h1m8 0h1"/>
-      <path stroke="#ffdc55" stroke-width="9" d="m66 76 76-7"/>
+      <path stroke="#91bbef" stroke-width="9" d="m66 76 76-7"/>
       <g transform="translate(54 41) scale(.29)"><use class="autograph" href="#vyen-ink" stroke-width="12"/></g>
-      <path class="yellow" d="m145 78 28 13-12 3 7 13-8 4-6-14-8 9Z"/>
+      <path class="illustration-accent" d="m145 78 28 13-12 3 7 13-8 4-6-14-8 9Z"/>
     </g>
     <path d="m24 28-10-4m16-5-8-10m156 26 10-7m-7 18 12-2"/>`
 };
@@ -1285,11 +1285,11 @@ const stories = {
       ],
       [
         "访客告诉我，列表看起来像正文",
-        "最初的列表只有标题、介绍和预览图。几位朋友看完首页才知道，每一行都能点开。后来我在名称旁加了「查看详情」，用一张折角纸和一笔黄色下划线标出来。手机用户能直接看见入口，点文字或图片也都能进入文章。"
+        "最初的列表只有标题、介绍和预览图。几位朋友看完首页才知道，每一行都能点开。后来我在名称旁加了「查看详情」，用一张折角纸和一笔蓝色下划线标出来。手机用户能直接看见入口，点文字或图片也都能进入文章。"
       ],
       [
         "让纸飞机有自己的方向",
-        "我从黑白头像里取出线条和星芒，再加一笔黄色。加载时，纸飞机绕着星星飞。进入主页后，它停在个人简介旁边。读到长文中段，右下角的小飞机朝上，外圈随着阅读进度逐渐闭合，点它就能回到开头。"
+        "我从黑白头像里取出线条和星芒，再加一笔蓝色。加载时，纸飞机绕着星星飞。进入主页后，它停在个人简介旁边。读到长文中段，右下角的小飞机朝上，外圈随着阅读进度逐渐闭合，点它就能回到开头。"
       ],
       [
         "一张预览图曾经挡住整站",
@@ -1687,7 +1687,7 @@ function render(){
         <span class="detail-cue">
           <svg aria-hidden="true" viewBox="0 0 24 24">
             <path d="M5 3Q10 2 15 2L20 7Q20 15 19 22L4 21Z" fill="var(--card)"/>
-            <path d="M15 2L14.8 7.5 20 7" fill="#ffdc55"/>
+            <path d="M15 2L14.8 7.5 20 7" fill="#91bbef"/>
             <path d="M8 11L16 10.7M8 15L13.5 14.8"/>
           </svg>查看详情
         </span>`);
@@ -1855,7 +1855,7 @@ const readerScroll=findInReader('.reader-scroll');
 const homepageTitle=document.title;
 const dates=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',dateStyle:'long'});
 const formatDate=value=>dates.format(new Date(value));
-const palette=['#e6b82e','#4c998c','#8b80c8','#de805d','#7293be','#b47d99','#86a753','#8a8a86'];
+const palette=['#5789c7','#49958f','#9281bf','#bf7985','#78bace','#b18cac','#809b78','#8993a1'];
 let activeStory;
 let request;
 
@@ -2039,7 +2039,7 @@ function addReturnFlight(scroller, host, focusTarget) {
     <path class="flight-limit" d="M21 13Q31 11 43 12"/>
     <path class="flight-trail" d="M27 42l-2 6m7-9-1 13m6-10 1 5"/>
     <g class="flight-fold">
-      <path fill="#ffdf69" d="M16 41Q23 29 33 17L48 41 32 35Z"/>
+      <path fill="#91bbef" d="M16 41Q23 29 33 17L48 41 32 35Z"/>
       <path fill="var(--card)" d="M33 17L30 36 16 41Q23 29 33 17Z"/>
       <path fill="currentColor" d="M30 36L33 17 35 36 31 41Z"/>
     </g>

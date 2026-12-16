@@ -4,7 +4,7 @@ const readerScroll=findInReader('.reader-scroll');
 const homepageTitle=document.title;
 const dates=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',dateStyle:'long'});
 const formatDate=value=>dates.format(new Date(value));
-const palette=['#e6b82e','#4c998c','#8b80c8','#de805d','#7293be','#b47d99','#86a753','#8a8a86'];
+const palette=['#5789c7','#49958f','#9281bf','#bf7985','#78bace','#b18cac','#809b78','#8993a1'];
 let activeStory;
 let request;
 

@@ -96,7 +96,7 @@ function render(){
         <span class="detail-cue">
           <svg aria-hidden="true" viewBox="0 0 24 24">
             <path d="M5 3Q10 2 15 2L20 7Q20 15 19 22L4 21Z" fill="var(--card)"/>
-            <path d="M15 2L14.8 7.5 20 7" fill="#ffdc55"/>
+            <path d="M15 2L14.8 7.5 20 7" fill="#91bbef"/>
             <path d="M8 11L16 10.7M8 15L13.5 14.8"/>
           </svg>查看详情
         </span>`);
