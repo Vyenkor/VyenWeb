@@ -71,21 +71,51 @@ svg.signature { width:95%; height:auto; margin:-9% 0 8%; transform:rotate(-5deg)
 .spark { width:var(--size); animation:twinkle 2.8s var(--offset) ease-in-out infinite alternate }
 .spark path { fill:#91bbef; stroke:#1b2029; stroke-width:2 }
 .dark .spark path { stroke:#91bbef }
-#welcome.leaving { pointer-events:none }
-.leaving .splash-center { animation:zoom .55s ease-in both }
-.leaving .sketches { animation:zoom .38s ease-in both }
-.wipe {
-  position:fixed;
-  inset:0;
-  z-index:10;
-  pointer-events:none;
-  background:#91bbef;
+#welcome.leaving {
+  position:fixed; inset:0; z-index:10; pointer-events:none;
+  background:none;
 }
+.leaving .face::before { animation:ink-ring .58s ease-out both }
+.leaving .face img { animation-play-state:paused }
+.leaving .marker { transition:opacity .38s; opacity:0 }
+.leaving #enter { animation:fold .23s ease-in both }
+.leaving .sketches > * { animation:scatter .42s cubic-bezier(.32,0,.46,1) both }
+.leaving .sketches .plane { animation:depart .52s cubic-bezier(.5,0,.8,.45) both }
+.leaving .sketches .spark { animation:burst .62s ease-out both }
 main:focus { outline:none }
-main.revealed .hero { animation:drop .65s cubic-bezier(.25,1.2,.48,1) both }
-main.revealed nav,.card.opening { animation:rise .6s .15s backwards }
-.card.opening:nth-child(2) { animation-delay:.22s }
-.card.opening:nth-child(3) { animation-delay:.29s }
+main.revealed .hero { animation:paper-in .42s .21s ease-out backwards }
+body:has(#welcome.leaving) .identity { visibility:hidden }
+main.revealed .intro h1 { animation:rise .38s .41s backwards }
+@media(max-width:640px){
+  main.revealed .intro h1 { animation-name:paper-in }
+  main.revealed .intro h1 span { animation:paper-in .11s .70s backwards }
+}
+main.revealed .intro h1 span:after {
+  transform-origin:left;
+  animation:underline-in .37s .68s cubic-bezier(.23,.8,.3,1) backwards;
+}
+main.revealed .rays { animation:arrive .38s .74s backwards }
+main.revealed :is(.intro p,.actions,.flight) { animation:rise .44s .49s backwards }
+main.revealed #resume { animation:rise .4s .55s backwards }
+main.revealed nav,.card.opening { animation:rise .44s .60s cubic-bezier(.2,.75,.25,1) backwards }
+.card.opening { animation-delay:.66s }
+.card.opening:nth-child(2) { animation-delay:.71s }
+.card.opening:nth-child(3) { animation-delay:.76s }
+@keyframes paper-in { from {opacity:0} }
+@keyframes underline-in { from {transform:rotate(-3deg) scaleX(0)} }
+@keyframes ink-ring {
+  from {transform:scale(1)}
+  38% {transform:scale(1.14) rotate(12deg); opacity:.78}
+  to {transform:scale(1.42) rotate(28deg);opacity:0}
+}
+@keyframes fold { to {transform:scale(.82) translateY(12px);opacity:0} }
+@keyframes depart { to {transform:translate(37vw,-30vh) rotate(-14deg);opacity:0} }
+@keyframes scatter { to {opacity:0;transform:rotate(-9deg) scale(.64)} }
+@keyframes burst {
+  28% {transform:scale(1.38) rotate(29deg)}
+  to {transform:scale(.15) rotate(110deg);translate:var(--dx) var(--dy);opacity:0}
+}
+@keyframes rise { from {opacity:0;transform:translateY(15px)} }
 @keyframes draw { from {stroke-dashoffset:1} to {stroke-dashoffset:0} }
 @keyframes arrive { from {opacity:0;transform:translateY(25px) scale(.55) rotate(-14deg)} }
 @keyframes bob { 50% { transform:translateY(-6px) rotate(4deg) } }
@@ -95,9 +125,6 @@ main.revealed nav,.card.opening { animation:rise .6s .15s backwards }
 @keyframes drift { from {translate:0 -9px} to {translate:0 12px;transform:rotate(7deg)} }
 @keyframes fly { to {stroke-dashoffset:-32} }
 @keyframes steam { from {opacity:0;transform:translateY(6px)} 50% {opacity:1} to {opacity:0;transform:translateY(-9px)} }
-@keyframes zoom { to {opacity:0;transform:scale(1.45) rotate(-6deg)} }
-@keyframes drop { from {transform:translateY(-100%)} }
-@keyframes rise { from {opacity:0;transform:translateY(45px)} }
 @media(max-aspect-ratio:4/5){
   .splash-center {width:min(69vw,37vh)}
   .sketches .plane {top:5%;right:4%;width:33vw}

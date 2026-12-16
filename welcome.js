@@ -12,6 +12,8 @@ stars.forEach(([left,top,size],index)=>{
   star.style.setProperty('--size',size+'px');
   star.style.setProperty('--offset',-index*.47+'s');
   star.innerHTML='<svg viewBox="0 0 40 40" width="100%" style="width:100%"><path d="M20 2Q22 18 38 20Q22 21 20 38Q18 22 2 20Q18 17 20 2Z"/></svg>';
+  star.style.setProperty('--dx',(left-50)*.46+'vw');
+  star.style.setProperty('--dy',(top-50)*.46+'vh');
   sketches.append(star);
 });
 welcome.addEventListener('pointermove',event=>{
@@ -21,35 +23,68 @@ welcome.addEventListener('pointermove',event=>{
   sketches.style.transform='translate('+x+'px,'+y+'px)';
 });
 
-function showHomepage(){
+function showHomepage(animate=false){
   const main=document.querySelector('main');
-  welcome.remove();
-  // Only this first batch gets the opening animation. Tab changes create new cards.
-  main.querySelectorAll('.card').forEach(card=>card.classList.add('opening'));
+  if(!animate)welcome.remove();
   main.hidden=false;
   document.querySelector('footer').hidden=false;
-  main.classList.add('revealed');
   main.focus({preventScroll:true});
   window.scrollTo(0,0);
-  setTimeout(()=>main.classList.remove('revealed'),950);
+  if(animate){
+    main.querySelectorAll('.card').forEach(card=>card.classList.add('opening'));
+    main.classList.add('revealed');
+    setTimeout(()=>main.classList.remove('revealed'),1200);
+  }
 }
 
-async function enterHomepage(event){
+// Sample one continuous arc. A single easing curve controls the whole flight.
+function landArtwork(node,target,bend,delay){
+  const from=node.getBoundingClientRect(), to=target.getBoundingClientRect();
+  const dx=to.left+to.width/2-from.left-from.width/2;
+  const dy=to.top+to.height/2-from.top-from.height/2;
+  const title=target.matches('h1 span');
+  const signature=target.matches('.wordmark');
+  // A rotated SVG's bounding box includes its slanted corners.
+  const startWidth=parseFloat(getComputedStyle(node).width);
+  const endWidth=signature?parseFloat(getComputedStyle(target).width):to.width;
+  const scale=endWidth/startWidth;
+  const startAngle=node.matches('.signature')?-5:0;
+  const frames=Array.from({length:33},(_,i)=>{
+    const t=i/32, arc=4*t*(1-t);
+    const x=dx*t+bend*arc;
+    const y=dy*t-Math.min(32,Math.abs(dx)*.09)*arc;
+    const s=1+(scale-1)*t;
+    const angle=startAngle*(1-t)+(signature?-5*t:0)-arc*3;
+    return {transform:'translate('+x+'px,'+y+'px) scale('+s+') rotate('+angle+'deg)'};
+  });
+  if(title)node.animate([{opacity:1},{opacity:0}],{duration:88,delay:656,fill:'forwards'});
+  return node.animate(frames,{
+    duration:660,delay,easing:'cubic-bezier(.38,.03,.18,1)',fill:'both'
+  });
+}
+
+async function enterHomepage(){
   if(reducedMotion.matches || !Element.prototype.animate){
     showHomepage();
     return;
   }
+  welcome.style.height=welcome.offsetHeight+'px';
   welcome.classList.add('leaving');
-  const wipe=document.createElement('div');
-  wipe.className='wipe';
-  document.body.append(wipe);
-  const origin=event.detail ? event.clientX+'px '+event.clientY+'px' : '50% 65%';
-  const start='circle(0px at '+origin+')';
-  const end='circle(150vmax at '+origin+')';
-  await wipe.animate({clipPath:[start,end]},{duration:480,easing:'ease-in',fill:'forwards'}).finished;
-  showHomepage();
-  await wipe.animate({transform:['translateY(0)','translateY(-102%)']},
-    {duration:420,easing:'cubic-bezier(.65,0,.25,1)'}).finished;
-  wipe.remove();
+  welcome.inert=true;
+  try{
+    showHomepage(true);
+    const mark=main.querySelector('.identity .wordmark');
+    const mobile=!mark.clientWidth;
+    const face=landArtwork(welcome.querySelector('.face'),main.querySelector('.identity img'),mobile?16:-10,0);
+    const name=landArtwork(welcome.querySelector('.signature'),mobile?main.querySelector('h1 span'):mark,mobile?-12:12,52);
+    const portrait=welcome.querySelector('.face img');
+    portrait.animate([
+      {transform:getComputedStyle(portrait).transform,filter:'invert(0)'},
+      {transform:'none',filter:document.body.classList.contains('dark')?'invert(1)':'invert(0)'}
+    ],{duration:260,delay:330,fill:'forwards'});
+    await Promise.all([face.finished,name.finished]);
+  }finally{
+    welcome.remove();
+  }
 }
 welcome.addEventListener('click',enterHomepage,{once:true});
