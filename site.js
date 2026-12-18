@@ -105,10 +105,6 @@ function render(){
             <path d="M15 2L14.8 7.5 20 7" fill="#91bbef"/>
             <path d="M8 11L16 10.7M8 15L13.5 14.8"/>
           </svg>查看详情
-          <svg class="ink-frame" aria-hidden="true" viewBox="0 0 120 44" preserveAspectRatio="none">
-            <path d="M13 3Q53 4 107 2Q118 2 117 13L118 32Q118 41 107 41Q68 40 13 42Q2 42 3 32L2 14Q2 3 13 3Z"/>
-            <path class="ink-trace" pathLength="1" d="M16 40Q2 42 2 31L3 12Q3 2 14 2Q74 1 107 4Q119 4 118 14L117 32Q117 43 106 42Q60 43 12 40"/>
-          </svg>
         </span>`);
     }
     content.append(card);
