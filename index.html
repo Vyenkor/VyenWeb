@@ -205,9 +205,39 @@ svg.wordmark { display:block; width:77px; height:auto; stroke-width:11; transfor
   transition:opacity .24s .12s,transform .33s .12s;
 }
 .compact .actions { top:calc(var(--bar-height) / 2); transform:translateY(-50%) }
-.actions { position:absolute; right:30px; top:25px; display:flex; gap:20px; z-index:1; transition:top .35s,transform .35s }
+.actions { position:absolute; right:clamp(24px,4vw,52px); top:28px; display:flex; gap:12px; z-index:1; transition:top .35s,transform .35s }
 .actions svg { display:block }
-.actions :is(a,button):hover { transform:rotate(-12deg) }
+.actions a,#theme { display:grid; place-items:center; width:44px; height:44px }
+.ink-control { position:relative; border-radius:12px; touch-action:manipulation }
+.ink-control > svg.ink-frame {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  overflow:visible;
+  stroke:currentColor;
+  stroke-width:1.75;
+}
+.ink-frame path { vector-effect:non-scaling-stroke }
+.ink-frame .ink-trace {
+  stroke:#5789c7;
+  stroke-width:2.3;
+  stroke-dasharray:1;
+  stroke-dashoffset:1;
+  opacity:0;
+  transition:stroke-dashoffset .23s ease-in,opacity .12s .11s;
+}
+.dark .ink-trace { stroke:#91bbef }
+.ink-control:is(:hover,:focus-visible,:active) .ink-trace,
+.card:is(:hover,:focus-visible,:active) .ink-trace {
+  stroke-dashoffset:0;
+  opacity:1;
+  transition:stroke-dashoffset .45s cubic-bezier(.28,.62,.3,1),opacity .08s;
+}
+.ink-control > svg:first-child { transition:transform .24s }
+.ink-control:is(:hover,:focus-visible,:active) > svg:first-child { transform:rotate(-8deg) translateY(-1px) }
+.ink-control:focus-visible { outline:2px solid var(--ink); outline-offset:2px }
 .identity { text-align:center }
 .identity .wordmark { width:86px; margin:auto }
 .identity img { display:block; width:190px; margin:-2px -14px -11px; transition:transform .35s }
@@ -222,9 +252,16 @@ h1 span,nav button[aria-current] { position:relative; isolation:isolate }
 h1 span:after,nav button[aria-current]:after { content:''; position:absolute; bottom:3%; left:-3%; width:108%; height:27%; background:var(--accent); z-index:-1; transform:rotate(-3deg); border-radius:36% 18% 38% 15% }
 svg.rays { width:1em; height:1em; stroke-width:3.8; display:inline-block; vertical-align:top; margin:-7px 0 0 -6px }
 .intro p { font-size:16px; line-height:1.9; margin:15px 0 20px; color:var(--muted) }
-#resume,article button { background:var(--ink); color:var(--card); padding:9px 18px; border-radius:12px; font-size:14px; font-weight:600 }
-#resume:hover,article button:hover { transform:translateY(-2px) }
-#resume svg { width:18px;height:18px }
+article button { background:var(--ink); color:var(--card); padding:9px 18px; border-radius:12px; font-size:14px; font-weight:600 }
+article button:hover { transform:translateY(-2px) }
+#resume {
+  min-height:46px;
+  padding:8px 17px;
+  font-size:15px;
+  font-weight:600;
+  background:color-mix(in srgb,var(--accent) 38%,var(--card));
+}
+#resume > svg:first-child { width:21px; height:21px }
 
 nav { width:100%; margin:56px auto 22px; justify-content:center; gap:clamp(25px,7vw,96px) }
 nav button { font-size:21px; font-weight:600; padding:2px 5px; transition:transform .2s }
@@ -331,8 +368,6 @@ h2 { margin:0; font-size:21px; line-height:1.4 }
 .card:is(:hover,:focus-visible,:active) p { color:var(--ink) }
 .card-heading { display:flex; flex-wrap:wrap; align-items:center; gap:5px 18px }
 .detail-cue {
-  position:relative;
-  isolation:isolate;
   display:inline-flex;
   white-space:nowrap;
   align-items:center;
@@ -340,22 +375,12 @@ h2 { margin:0; font-size:21px; line-height:1.4 }
   flex:none;
   font-size:15px;
   font-weight:600;
+  padding:6px 13px 6px 10px;
+  min-height:39px;
+  background:var(--card);
 }
-.detail-cue svg { width:19px; height:19px; transform:rotate(-6deg); transition:transform .23s }
-.detail-cue::before {
-  content:"";
-  position:absolute;
-  inset:auto -4px 1px 23px;
-  height:7px;
-  border-radius:43% 13% 39% 17%;
-  background:var(--accent);
-  transform:rotate(-2deg);
-  transform-origin:bottom;
-  transition:transform .23s;
-  z-index:-1;
-}
-.card:is(:hover,:focus-visible,:active) .detail-cue::before { transform:rotate(-2deg) scaleY(2.2) }
-.card:is(:hover,:focus-visible,:active) .detail-cue svg { transform:translateY(-2px) rotate(5deg) }
+.detail-cue > svg:first-child { width:24px; height:24px; stroke-width:2; transform:rotate(-5deg) }
+.card:is(:hover,:focus-visible,:active) .detail-cue > svg:first-child { transform:translateY(-2px) rotate(5deg) }
 .card:focus-visible { outline:2px solid var(--ink); outline-offset:-2px; border-radius:14px }
 .preview {
   position:relative;
@@ -439,10 +464,10 @@ article a { color:var(--ink); text-decoration:underline }
   .feed { padding-bottom:env(safe-area-inset-bottom) }
   h1 { font-size:26px }
   .compact-brand { left:10px; gap:4px }
-  .identity img { width:clamp(86px,12dvh,112px); margin:0 auto }
+  .identity img { width:min(clamp(86px,12dvh,112px),calc(92vw - 212px)); margin:0 auto }
   .identity .wordmark { display:none }
-  .actions { top:6px; right:6px; gap:0 }
-  .actions :is(a,button) { display:grid; place-items:center; width:44px; height:44px }
+  .actions { top:12px; right:12px; gap:5px }
+  .actions .ink-control > svg.ink-frame { inset:2px; width:40px; height:40px }
   .actions svg { width:20px }
   .compact .actions { top:50% }
   .intro p { font-size:clamp(12px,3.65vw,15px); line-height:1.75; margin:8px 0 12px }
@@ -1039,8 +1064,7 @@ figcaption { margin-top:10px }
   gap:3px;
   width:60px;
   height:64px;
-  border-radius:21px 19px 22px 18px;
-  border:1px solid var(--line);
+  border-radius:12px;
   background:var(--card);
   color:var(--ink);
   box-shadow:0 3px 12px #16294014;
@@ -1051,16 +1075,7 @@ figcaption { margin-top:10px }
   transition:transform .22s,border-color .22s;
 }
 .source svg { width:25px; height:25px; transition:transform .25s }
-.source span { position:relative; isolation:isolate }
-.source span::before {
-  content:""; position:absolute; z-index:-1;
-  inset:auto -3px 0; height:7px; background:var(--accent);
-  border-radius:38% 12% 45% 18%;
-  transform:rotate(-3deg); transition:transform .22s;
-}
-#reader .source:is(:hover,:focus-visible) { transform:translateY(-2px); border-color:#5789c7 }
-.source:is(:hover,:focus-visible) svg { transform:rotate(-9deg) }
-.source:is(:hover,:focus-visible) span::before { transform:rotate(-2deg) scaleY(1.6) }
+#reader .source:is(:hover,:focus-visible) { transform:translateY(-2px) }
 #reader .source:active { transform:scale(.95) }
 #reader .return-flight { bottom:calc(100px + env(safe-area-inset-bottom)) }
 #reader .reader-tools button { min-width:44px }
@@ -1074,7 +1089,7 @@ figcaption { margin-top:10px }
   #reader .source {
     flex-direction:row; gap:7px; width:106px; height:46px;
     bottom:calc(15px + env(safe-area-inset-bottom));
-    border-radius:23px; font-size:15px;
+    font-size:15px;
   }
   .source svg { width:22px; height:22px }
   #reader .return-flight {
@@ -2059,6 +2074,25 @@ function openArticle(title,paragraphs){
   });
   dialog.showModal();
 }
+// Keep the original icon first so theme switching only animates the icon.
+function addInkFrame(control,wide=false){
+  const edge=wide
+    ? 'M13 3Q53 4 107 2Q118 2 117 13L118 32Q118 41 107 41Q68 40 13 42Q2 42 3 32L2 14Q2 3 13 3Z'
+    : 'M13 3L32 2Q42 2 41 13L42 31Q42 41 32 41L13 42Q2 42 3 31L2 14Q2 3 13 3Z';
+  const trace=wide
+    ? 'M16 40Q2 42 2 31L3 12Q3 2 14 2Q74 1 107 4Q119 4 118 14L117 32Q117 43 106 42Q60 43 12 40'
+    : 'M15 40Q1 42 2 30L3 12Q3 1 14 2L32 3Q43 4 42 14L41 32Q41 43 30 42L12 40';
+  control.classList.add('ink-control');
+  control.insertAdjacentHTML('beforeend',`
+    <svg class="ink-frame" aria-hidden="true" viewBox="0 0 ${wide?120:44} 44" preserveAspectRatio="none">
+      <path d="${edge}"/>
+      <path class="ink-trace" pathLength="1" d="${trace}"/>
+    </svg>`);
+}
+document.querySelectorAll('.actions > *,#resume,#reader .source').forEach(control=>{
+  addInkFrame(control,control.id==='resume'||control.classList.contains('source'));
+});
+
 function render(){
   const hash=location.hash.slice(1).split('/')[0];
   const page=Object.prototype.hasOwnProperty.call(sections,hash)?hash:'projects';
@@ -2113,6 +2147,7 @@ function render(){
             <path d="M8 11L16 10.7M8 15L13.5 14.8"/>
           </svg>查看详情
         </span>`);
+      addInkFrame(card.querySelector('.detail-cue'),true);
     }
     content.append(card);
   });
