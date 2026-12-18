@@ -61,11 +61,22 @@ svg.wordmark { display:block; width:77px; height:auto; stroke-width:11; transfor
   transition:opacity .24s .12s,transform .33s .12s;
 }
 .compact .actions { top:calc(var(--bar-height) / 2); transform:translateY(-50%) }
-.actions { position:absolute; right:clamp(24px,4vw,52px); top:28px; display:flex; gap:12px; z-index:1; transition:top .35s,transform .35s }
+.actions { position:absolute; right:clamp(24px,4vw,52px); top:28px; display:flex; gap:6px; z-index:1; transition:top .35s,transform .35s }
 .actions svg { display:block }
 .actions a,#theme { display:grid; place-items:center; width:44px; height:44px }
-.ink-control { position:relative; border-radius:12px; touch-action:manipulation }
-.ink-control > svg.ink-frame {
+:is(.actions a,#theme,#resume) {
+  border-radius:12px;
+  touch-action:manipulation;
+  transition:transform .22s,background-color .22s,color .22s;
+}
+:is(.actions a,#theme):is(:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--accent) 36%,transparent);
+  transform:translateY(-2px);
+}
+:is(.actions a,#theme,#resume):active { transform:scale(.96) }
+:is(.actions a,#theme,#resume):focus-visible { outline:2px solid var(--ink); outline-offset:2px }
+.detail-cue { position:relative; border-radius:12px }
+.detail-cue > svg.ink-frame {
   position:absolute;
   inset:0;
   width:100%;
@@ -85,15 +96,11 @@ svg.wordmark { display:block; width:77px; height:auto; stroke-width:11; transfor
   transition:stroke-dashoffset .23s ease-in,opacity .12s .11s;
 }
 .dark .ink-trace { stroke:#91bbef }
-.ink-control:is(:hover,:focus-visible,:active) .ink-trace,
 .card:is(:hover,:focus-visible,:active) .ink-trace {
   stroke-dashoffset:0;
   opacity:1;
   transition:stroke-dashoffset .45s cubic-bezier(.28,.62,.3,1),opacity .08s;
 }
-.ink-control > svg:first-child { transition:transform .24s }
-.ink-control:is(:hover,:focus-visible,:active) > svg:first-child { transform:rotate(-8deg) translateY(-1px) }
-.ink-control:focus-visible { outline:2px solid var(--ink); outline-offset:2px }
 .identity { text-align:center }
 .identity .wordmark { width:86px; margin:auto }
 .identity img { display:block; width:190px; margin:-2px -14px -11px; transition:transform .35s }
@@ -115,7 +122,12 @@ article button:hover { transform:translateY(-2px) }
   padding:8px 17px;
   font-size:15px;
   font-weight:600;
-  background:color-mix(in srgb,var(--accent) 38%,var(--card));
+  color:var(--ink);
+  background:color-mix(in srgb,var(--accent) 52%,var(--card));
+}
+#resume:is(:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--accent) 83%,var(--card));
+  transform:translateY(-2px);
 }
 #resume > svg:first-child { width:21px; height:21px }
 
@@ -323,7 +335,6 @@ article a { color:var(--ink); text-decoration:underline }
   .identity img { width:min(clamp(86px,12dvh,112px),calc(92vw - 212px)); margin:0 auto }
   .identity .wordmark { display:none }
   .actions { top:12px; right:12px; gap:5px }
-  .actions .ink-control > svg.ink-frame { inset:2px; width:40px; height:40px }
   .actions svg { width:20px }
   .compact .actions { top:50% }
   .intro p { font-size:clamp(12px,3.65vw,15px); line-height:1.75; margin:8px 0 12px }

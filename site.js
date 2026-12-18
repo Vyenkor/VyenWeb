@@ -52,25 +52,6 @@ function openArticle(title,paragraphs){
   });
   dialog.showModal();
 }
-// Keep the original icon first so theme switching only animates the icon.
-function addInkFrame(control,wide=false){
-  const edge=wide
-    ? 'M13 3Q53 4 107 2Q118 2 117 13L118 32Q118 41 107 41Q68 40 13 42Q2 42 3 32L2 14Q2 3 13 3Z'
-    : 'M13 3L32 2Q42 2 41 13L42 31Q42 41 32 41L13 42Q2 42 3 31L2 14Q2 3 13 3Z';
-  const trace=wide
-    ? 'M16 40Q2 42 2 31L3 12Q3 2 14 2Q74 1 107 4Q119 4 118 14L117 32Q117 43 106 42Q60 43 12 40'
-    : 'M15 40Q1 42 2 30L3 12Q3 1 14 2L32 3Q43 4 42 14L41 32Q41 43 30 42L12 40';
-  control.classList.add('ink-control');
-  control.insertAdjacentHTML('beforeend',`
-    <svg class="ink-frame" aria-hidden="true" viewBox="0 0 ${wide?120:44} 44" preserveAspectRatio="none">
-      <path d="${edge}"/>
-      <path class="ink-trace" pathLength="1" d="${trace}"/>
-    </svg>`);
-}
-document.querySelectorAll('.actions > *,#resume,#reader .source').forEach(control=>{
-  addInkFrame(control,control.id==='resume'||control.classList.contains('source'));
-});
-
 function render(){
   const hash=location.hash.slice(1).split('/')[0];
   const page=Object.prototype.hasOwnProperty.call(sections,hash)?hash:'projects';
@@ -124,8 +105,11 @@ function render(){
             <path d="M15 2L14.8 7.5 20 7" fill="#91bbef"/>
             <path d="M8 11L16 10.7M8 15L13.5 14.8"/>
           </svg>查看详情
+          <svg class="ink-frame" aria-hidden="true" viewBox="0 0 120 44" preserveAspectRatio="none">
+            <path d="M13 3Q53 4 107 2Q118 2 117 13L118 32Q118 41 107 41Q68 40 13 42Q2 42 3 32L2 14Q2 3 13 3Z"/>
+            <path class="ink-trace" pathLength="1" d="M16 40Q2 42 2 31L3 12Q3 2 14 2Q74 1 107 4Q119 4 118 14L117 32Q117 43 106 42Q60 43 12 40"/>
+          </svg>
         </span>`);
-      addInkFrame(card.querySelector('.detail-cue'),true);
     }
     content.append(card);
   });

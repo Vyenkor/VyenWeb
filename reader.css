@@ -182,7 +182,8 @@ figcaption { margin-top:10px }
   gap:3px;
   width:60px;
   height:64px;
-  border-radius:12px;
+  border-radius:16px;
+  border:1px solid var(--line);
   background:var(--card);
   color:var(--ink);
   box-shadow:0 3px 12px #16294014;
@@ -193,7 +194,7 @@ figcaption { margin-top:10px }
   transition:transform .22s,border-color .22s;
 }
 .source svg { width:25px; height:25px; transition:transform .25s }
-#reader .source:is(:hover,:focus-visible) { transform:translateY(-2px) }
+#reader .source:is(:hover,:focus-visible) { transform:translateY(-2px); border-color:#81a4d2 }
 #reader .source:active { transform:scale(.95) }
 #reader .return-flight { bottom:calc(100px + env(safe-area-inset-bottom)) }
 #reader .reader-tools button { min-width:44px }
