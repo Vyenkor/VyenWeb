@@ -449,6 +449,18 @@ article a { color:var(--ink); text-decoration:underline }
   #resume { margin:auto; min-height:44px }
   .card { grid-template-columns:100%; gap:14px; padding:20px 0 }
   .preview { margin-top:0 }
+  /* WorkPack 1440 × 900: show the recent projects panel and two complete rows. */
+  .card[href="#projects/WorkPack"] .preview {
+    width:min(100%,412px);
+    justify-self:center;
+    aspect-ratio:410 / 164;
+  }
+  .card[href="#projects/WorkPack"] .preview img {
+    width:calc(100% * 1440 / 410);
+    height:auto;
+    inset:calc(-100% * 102 / 164) auto auto calc(-100% * 994 / 410);
+    transform:none;
+  }
   .card p { font-size:15px; margin-top:7px }
   .card-heading { gap:4px 12px }
   .detail-cue { font-size:14px }
