@@ -2,7 +2,7 @@
 :root { --paper:#f8f9fb; --card:white; --ink:#1b2029; --muted:#515e70; --line:#dfe5ed; --accent:#bad7fa; --dots:#d9dfe8 }
 body.dark { --paper:#1b2029; --card:#252c38; --ink:#f5f8fc; --muted:#c4cddc; --line:#3c4859; --accent:#345884; --dots:#364051; color-scheme:dark }
 body { margin:0; color:var(--ink); background:radial-gradient(var(--dots) .8px,transparent 1px) center top/20px 20px var(--paper); font:16px/1.65 "PingFang SC","PingFang TC",system-ui,sans-serif }
-main,footer,#content { width:min(1680px,85.5vw); margin:auto }
+main,footer,#content { width:min(1200px,85.5vw); margin:auto }
 .actions,button,nav,.profile-body { display:flex;align-items:center }
 a,button { color:inherit; text-decoration:none; cursor:pointer }
 button { background:none; font:inherit; border:0; padding:0; gap:9px; justify-content:center }
@@ -16,7 +16,7 @@ svg:not([fill]) { fill:none; stroke:currentColor; stroke-width:1.9; stroke-linec
   top:0;
   z-index:2;
   margin:0 auto;
-  width:clamp(940px,85.5%,1368px);
+  width:100%;
   max-width:100%;
   display:grid;
   grid-template-rows:1fr;
@@ -31,8 +31,9 @@ svg:not([fill]) { fill:none; stroke:currentColor; stroke-width:1.9; stroke-linec
 .profile-clip { min-height:0; overflow:hidden }
 .profile-body {
   position:relative;
-  gap:9%;
-  padding:34px 9% 38px;
+  justify-content:center;
+  gap:clamp(34px,6vw,84px);
+  padding:34px 5% 38px;
   transform-origin:14% 0;
   transition:opacity .25s .13s,transform .4s;
 }
@@ -68,7 +69,7 @@ svg.wordmark { display:block; width:77px; height:auto; stroke-width:11; transfor
 .identity img { display:block; width:190px; margin:-2px -14px -11px; transition:transform .35s }
 .identity:hover img { transform:rotate(7deg) }
 .dark :is(.compact-brand img,.identity img,.drawing,.flight) { filter:invert(1) }
-.flight { width:min(22%,240px); height:auto; position:absolute; bottom:24px; right:5%; color:#1b2029 }
+.flight { order:1; width:min(22%,212px); height:auto; align-self:flex-end; color:#1b2029 }
 .flight g { animation:float 5s ease-in-out infinite }
 @keyframes float { 50% {transform:translate(-5px,6px)} }
 .intro { position:relative }
@@ -81,7 +82,7 @@ svg.rays { width:1em; height:1em; stroke-width:3.8; display:inline-block; vertic
 #resume:hover,article button:hover { transform:translateY(-2px) }
 #resume svg { width:18px;height:18px }
 
-nav { margin:56px auto 22px; justify-content:center; gap:clamp(25px,7vw,96px) }
+nav { width:100%; margin:56px auto 22px; justify-content:center; gap:clamp(25px,7vw,96px) }
 nav button { font-size:21px; font-weight:600; padding:2px 5px; transition:transform .2s }
 nav button:hover { transform:rotate(-4deg) }
 nav button[aria-current]:after { bottom:4%; height:40% }
@@ -116,6 +117,7 @@ nav button[aria-current]:after { bottom:4%; height:40% }
   overflow-anchor:none;
   overscroll-behavior-y:contain;
   scrollbar-width:thin;
+  scrollbar-gutter:stable both-edges;
 }
 .feed:focus-visible { outline:2px solid var(--accent); outline-offset:-2px }
 #content { min-height:calc(100% - 90px) }
@@ -131,7 +133,7 @@ nav button[aria-current]:after { bottom:4%; height:40% }
 .card + .card::before {
   content:"";
   position:absolute;
-  inset:0 2% auto 5%;
+  inset:0 0 auto;
   height:1px;
   background:var(--line);
 }
@@ -158,13 +160,31 @@ h2 { margin:0; font-size:21px; line-height:1.4 }
   .card > div:first-child p { margin-block:auto; text-wrap:pretty }
 }
 .card p,article p { color:var(--muted); font-size:15px; margin:9px 0 0; line-height:1.8 }
-.card { --summary-indent:clamp(24px,5vw,88px) }
 .card p {
   font-size:clamp(16px,1.18vw,18px);
-  margin:14px 0 0 var(--summary-indent);
+  margin:14px 0 0;
+  transition:color .26s;
   max-width:44em;
   overflow-wrap:anywhere;
 }
+.card h2 { position:relative; isolation:isolate }
+.card h2::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 .01em;
+  height:.27em;
+  background:var(--accent);
+  clip-path:polygon(0 41%,28% 12%,86% 0,100% 17%,99% 65%,62% 60%,17% 96%,1% 91%);
+  z-index:-1;
+  transform-origin:left;
+  transform:scaleX(0);
+  transition:transform .22s ease-in;
+}
+.card:is(:hover,:focus-visible,:active) h2::after {
+  transform:scaleX(1);
+  transition:transform .42s cubic-bezier(.18,.7,.21,1);
+}
+.card:is(:hover,:focus-visible,:active) p { color:var(--ink) }
 .card-heading { display:flex; flex-wrap:wrap; align-items:center; gap:5px 18px }
 .detail-cue {
   position:relative;
@@ -259,14 +279,13 @@ article a { color:var(--ink); text-decoration:underline }
   main,footer,#content { width:92vw }
   .profile-body { padding:40px 5%; gap:5% }
   .identity img { width:158px }
-  .flight { width:17%; right:2% }
-  .card { gap:4%; padding:28px 1% }
+  .flight { width:17% }
+  .card { gap:4%; padding:28px 0 }
   h2 { font-size:17px }
 }
 @media(max-width:800px){
   .flight { display:none }
   .card { grid-template-columns:minmax(0,1fr) 32% }
-  .card { --summary-indent:0px }
   h2 { font-size:20px }
 }
 @media(max-width:640px){
@@ -284,12 +303,11 @@ article a { color:var(--ink); text-decoration:underline }
   .compact .actions { top:50% }
   .intro p { font-size:clamp(12px,3.65vw,15px); line-height:1.75; margin:8px 0 12px }
   #resume { margin:auto; min-height:44px }
-  .card { grid-template-columns:100%; gap:14px; padding:20px 2% }
+  .card { grid-template-columns:100%; gap:14px; padding:20px 0 }
   .preview { margin-top:0 }
   .card p { font-size:15px; margin-top:7px }
   .card-heading { gap:4px 12px }
   .detail-cue { font-size:14px }
-  .card + .card::before { inset-inline:3% }
   nav { margin:14px auto 5px; gap:6vw }
   nav button { min-height:44px; font-size:17px; gap:6px; padding-inline:5px }
   nav svg { width:19px }
@@ -365,7 +383,7 @@ article a { color:var(--ink); text-decoration:underline }
   }
 }
 @media print { .font-notice { display:none } }
-@media(prefers-reduced-motion:reduce){ * { animation:none!important; transition:none!important } }
+@media(prefers-reduced-motion:reduce){ *,*::before,*::after { animation:none!important; transition:none!important } }
 @media print{
   header,main,footer,form,article button { display:none }
   dialog[open] { position:static; width:100%; max-height:none; color:black; background:white }

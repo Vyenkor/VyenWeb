@@ -178,6 +178,16 @@ if(window.ResizeObserver){
   const readingSize=new ResizeObserver(updateReadingProgress);
   readingSize.observe(findInReader('.spread'));
   readingSize.observe(readerScroll);
+  const column=findInReader('.aside-content');
+  const changes=findInReader('#changes');
+  const technology=findInReader('#technology');
+  const sidebarSize=new ResizeObserver(()=>{
+    const gap=parseFloat(getComputedStyle(technology).marginTop);
+    const reserve=narrowReader.matches?86:26;
+    column.classList.toggle('tall',changes.offsetHeight+gap+technology.offsetHeight+reserve+96>readerScroll.clientHeight);
+    column.style.setProperty('--stack-height',technology.offsetHeight+'px');
+  });
+  [changes,technology,readerScroll].forEach(el=>sidebarSize.observe(el));
 }
 else window.addEventListener('resize',updateReadingProgress);
 reader.querySelectorAll('[data-to]').forEach(button=>{
